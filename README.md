@@ -6,9 +6,9 @@ A small manufacturer sends its designs to Amazon S3 each night. All ten files ar
 
 QuantumCheck is a free, open-source tool that compares your upload schedule, AWS CloudTrail logs and S3 file details. It shows your IT team which dates to investigate. A missing log entry alone cannot tell you whether a transfer failed or how it was protected.
 
-**[View the one-page sample (PDF)](samples/QuantumCheck_Sample.pdf)** · **[Download the interactive sample (HTML)](https://github.com/cloudpayload/QuantumCheck/raw/refs/heads/main/samples/QuantumCheck_Sample.html?download=1)**
+**[Open the interactive sample](https://cloudpayload.github.io/QuantumCheck/)** · **[View the one-page sample (PDF)](samples/QuantumCheck_Sample.pdf)**
 
-Open the downloaded HTML file in your browser. It starts at Level 2 with ten uploads due. Switch to eight to see why the same log gives a different result. All six examples work offline without an AWS account.
+The sample opens in your browser at Level 2. Switch from ten scheduled uploads to eight to see why the same log gives a different result. You can explore all six examples without an AWS account.
 
 > **Technical preview.** Version 0.4.1. Every shipped case is synthetic, including the example above. No run against a live AWS account has been recorded yet. See the [validation record](docs/VALIDATION_RECORD.md).
 
