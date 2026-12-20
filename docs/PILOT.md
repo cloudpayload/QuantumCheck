@@ -1,38 +1,59 @@
-# Field test for a managed service provider
+# Check one scheduled upload at a small or midsize business
 
-**Decision to test.** Does a reviewer who uses this tool catch a missing or repeated request that a careful manual review misses, at a review time the provider can afford?
+Start with a job your IT team understands, such as a nightly export of design files or invoices to Amazon S3. Pick a review period and ask how many uploads were due, how many have matching evidence, and which dates need follow-up.
 
-Nobody has run this test. It is written so that an independent provider can run it without the maintainer and publish the outcome either way.
+## For business owners
 
-## Choose one suitable workflow
+[Open the fictional report](../samples/scheduled_uploads.pdf). It shows ten planned uploads and eight matches. Ask your IT team to check December 18 and 19 in the original logs and the job history. Keep the schedule intact while they investigate. A missing record by itself cannot establish whether a backup failed.
 
-Start at level 2 with one customer job that writes one object per run to an S3 general purpose bucket under a key you can name in advance, such as a nightly database dump or archive. Leave the upload client exactly as it is. A product that writes many objects with unpredictable names can be reviewed at level 1 only in this version. Say so to the customer instead of stretching the method.
+## For IT teams
 
-Move to level 3 only for a client you can instrument without changing which client does the uploading. A receipt from a test harness describes the harness.
+Start with the example below. It works offline. AWS permissions are needed only when you gather evidence from your own account.
 
-## Establish custody before the run
+### Rehearse the review
 
-| Input | Source and control | What to check |
-|---|---|---|
-| Schedule | The customer keeps the dated scheduler export and a record of the agreed scope. Scheduler administrators can edit a live schedule | Freeze each run's destination, principal and UTC window before the run. Compare with the prior scope |
-| Cloud log | The customer or a separate audit team owns the trail and retrieves the files. Trail administrators can change selectors | Check the account, Region and selectors, and any change to them in the period. Keep the delivered files. [Validate them](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html) |
-| Object facts | Amazon S3 answers. The reviewer asks, with read access to the object | Ask after the window closes. Save the whole answer |
-| Receipts, level 3 only | The upload operator captures them. The operator can edit them | Preserve failures and every attempt. Keep an independent copy |
-
-Log file validation shows that delivered files were not changed. It does not show that the selectors matched every event or that an export is complete. The tool records the reviewer's confirmations and cannot authenticate them. If one party can rewrite the schedule, the log and the object, leave `separate_custody` false.
-
-## Rehearse with fictional data
+Run from the repository root with Python 3.10 or later. Use a fresh checkout or an empty `work` folder so previous examples stay intact.
 
 ```sh
-quantumcheck example M01 > clean.json
-quantumcheck example M02 > missing.json
-quantumcheck review clean.json --level 2      # exit code 0, SUPPORTED
-quantumcheck review missing.json --level 1    # exit code 0, SUPPORTED: observed only
-quantumcheck review missing.json --level 2    # exit code 1, HOLD
-quantumcheck report missing.json --level 2 --customer "Example" --provider "Example" --sample
+mkdir -p work
+python3 -m quantumcheck example C03 > work/ten-nights.json
+python3 -m quantumcheck report work/ten-nights.json --level 2 \
+  --organization "Example Manufacturing Co." --reviewer "Internal IT" \
+  --format html > work/ten-nights.html
 ```
 
-Exit codes are 0 for SUPPORTED, 1 for HOLD and 2 for an input error. A review without `--level` is refused.
+Open `work/ten-nights.html` in your browser. The result is **HOLD**. Find `job-9` and `job-10` under **What needs attention**. These are the dates to investigate. Compare [the same log against an eight-night schedule](RESEARCH.md).
+
+## Choose the evidence you can actually obtain
+
+| What your team has | What to do | How to use the answer |
+|---|---|---|
+| An export of S3 CloudTrail data events | Start at level 1 | Count recorded hybrid, classical and unknown requests. Leave scheduled coverage open. |
+| A dated schedule, the log export and attributes for each S3 object | Request level 2 | Investigate missing runs, repeated writes, mismatched parts and any unconfirmed review conditions. |
+| The above plus request IDs, retry counts and multipart completion details captured by the upload client | Request level 3 | Compare individual receipts to the log. A test client's receipts only describe that client. |
+
+Choose one predictable object key per run in a general purpose bucket. For software that writes many objects under unpredictable names, stay with level 1. This version compares identifiers literally. Use a simple key and one AWS account for a first trial.
+
+## Prepare a real review
+
+1. Use the [sandbox walkthrough](AWS_VALIDATION.md) with fictional data first. Record unexpected results. Check [estimated charges](COSTS.md) before enabling any new logging.
+2. Save the schedule before the upload. Include the expected key, account, Region, uploader and UTC window. Keep a dated copy outside the uploader's control.
+3. Confirm the trail selected the intended S3 object data events throughout the window. Allow for delivery, preserve the original files and [validate the delivered logs](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html). Validation cannot prove the selectors included every request.
+4. Save the complete `GetObjectAttributes` response for each run. Record the queried bucket, key, time and version separately. Preserve any client receipts, including evidence of retries.
+5. Record the five [review conditions](METHOD.md). If one person can rewrite all the evidence, leave `separate_custody` false. The technical findings still show which runs matched. The overall review stays on HOLD.
+6. Use the [local review commands](../README.md#review-local-evidence) and keep the resulting bundle and report private. The original `--customer` and `--provider` flags still work as aliases for `--organization` and `--reviewer`.
+
+## Act on the findings
+
+| Finding | First action |
+|---|---|
+| Scheduled upload has no matching event | Check the scheduler history, the object version and the trail's time range and selectors. |
+| A request used classical key exchange | Identify which upload client made the request. Check its configuration and retest in a sandbox. |
+| Key exchange is unknown | Check whether the original event contains TLS details and which service made the call. |
+| Every run matched but custody remains unconfirmed | Document who can edit each source. Keep the overall finding open. |
+| Evidence is supported | Record the review period, level and evidence sources. Continue separate backup and restore tests. |
+
+Keep the original evidence, record the next action and assign an owner. Recheck the same scope after resolving the gap. If your team wants to contribute, share only [approved counts and observations](../.github/ISSUE_TEMPLATE/field-report.md).
 
 ## The bundle
 
@@ -44,21 +65,4 @@ Exit codes are 0 for SUPPORTED, 1 for HOLD and 2 for an input error. A review wi
 | `logs` | The CloudTrail event objects for the scheduled destinations. `collect` builds this from delivered log files |
 | `receipts` | Optional. One per successful request, from `quantumcheck.receipts.from_response`. Needed for level 3 |
 | `sources` | Written by `collect`: file names, SHA-256 hashes and counts |
-
-Use exact, simple keys for a first trial. Identifiers are compared literally. Use one account and a dedicated destination. Do not assume support for multi-account trails, replication, copy operations or runs that write several objects.
-
-## Validate on real data first
-
-Run [AWS_VALIDATION.md](AWS_VALIDATION.md) once in a test account before touching a customer workflow. Record which assumptions held, how long the review took and any additional charges.
-
-## Compare against manual review
-
-1. Collect evidence for at least 20 real runs. Keep the untouched bundles.
-2. Have someone other than the reviewers prepare labeled working copies. Leave some untouched. In the others remove a part record, repeat a part, remove the completion record, add an earlier classical attempt or replace the object after the window. Record the expected decision for each copy before anyone reviews it.
-3. Assign each copy at random to careful manual review or to tool-assisted review. Each reviewer sees a copy once.
-4. For each review, record the decision, the minutes spent and whether the reviewer found the planted problem.
-5. Count missed problems, unnecessary holds, unresolved cases and minutes per review for each arm. Record the actual logging and setup costs.
-
-## Report the result
-
-The first useful result is an independent reviewer documenting a decision that changed, or a measured reduction in review time at the same accuracy. If a simple checklist performs as well, publish that. Obtain the customer's permission before sharing anything, share counts only, and file a field report from the issue templates.
+| `synthetic` | Set for bundled examples. Keep the flag on copies made for exercises so reports remain labeled as samples. |

@@ -1,18 +1,34 @@
 # QuantumCheck
 
-**All 33 recorded requests used hybrid post-quantum TLS. Can you close the migration ticket?**
+**Eight out of eight logged uploads used hybrid TLS. What if ten were scheduled?**
 
-A small manufacturer sends its design archive to Amazon S3 every night. Its managed service provider sees 33 hybrid requests in CloudTrail. The stored object has 32 parts. Even without a retry, S3 needs 32 part uploads, one start and one completion. **At least one request is missing from the evidence.** The provider has a specific reason to keep the ticket open.
+QuantumCheck is a free, open-source tool that helps small and midsize businesses find gaps in post-quantum TLS evidence for Amazon S3 uploads. Security researchers can use 28 reproducible cases to test what cloud logs can tell us about those uploads.
 
-QuantumCheck is a free, offline Python tool for managed service providers (MSPs) and security teams. It compares scheduled S3 uploads with CloudTrail data events, S3 object metadata and optional client receipts. A small business can keep a short report showing what its provider checked, where evidence is missing and what to do next.
+Imagine a small manufacturer that archives its designs every night. Its log shows eight uploads, all using hybrid key exchange. Its schedule shows ten. QuantumCheck points the IT team to the two nights that need investigation. The missing records alone cannot tell anyone whether the files arrived or which connection they used.
 
-> **Technical preview.** Version 0.4.0. Every shipped case is synthetic, including the example above. No run against a live AWS account has been recorded yet. See the [validation record](docs/VALIDATION_RECORD.md).
+> **Technical preview.** Version 0.4.1. Every shipped case is synthetic, including the example above. No run against a live AWS account has been recorded yet. See the [validation record](docs/VALIDATION_RECORD.md).
 
-[Sample report with a missing part (PDF)](samples/executive_report_hold.pdf) · [Sample report with matching evidence (PDF)](samples/executive_report_supported.pdf) · [Method](docs/METHOD.md) · [MSP pilot guide](docs/PILOT.md)
+| Choose a starting point | First question | Example result |
+|---|---|---|
+| [Small and midsize businesses](docs/PILOT.md) | Which scheduled uploads can our IT team account for? | [Two nights to investigate (PDF)](samples/scheduled_uploads.pdf) |
+| [Security researchers](docs/RESEARCH.md) | Can identical logs support different conclusions about coverage? | [Paired case results](samples/research_comparison.md) |
 
-## Try it in a minute
+## Try the same log against two schedules
 
-From the repository root, use Python 3.10 or later. The offline commands need no AWS credentials, installation or third-party packages.
+From the repository root, use Python 3.10 or later. The examples run locally without AWS credentials, an agent or third-party packages.
+
+```sh
+python3 -m quantumcheck case C03 --level 2
+python3 -m quantumcheck case C04 --level 2
+```
+
+**C03 returns HOLD.** Eight of ten scheduled uploads have matching evidence. The ninth and tenth runs have no corresponding log events. **C04 returns SUPPORTED.** The same eight events match all eight planned runs and their S3 object records. Both cases show 100% hybrid key exchange among recorded requests.
+
+[Open the business report](samples/scheduled_uploads.md) to see the dates and suggested next steps. [Reproduce the comparison](docs/RESEARCH.md) to inspect how the inputs differ.
+
+## What happens when one upload takes many requests?
+
+Case M02 models one archive stored in 32 parts. The log shows a start, 31 part uploads and a completion. Here is what each level can establish.
 
 ```sh
 python3 -m quantumcheck case M02 --level 1
@@ -28,20 +44,20 @@ python3 -m quantumcheck case M02 --level 3
 
 S3 [allows nonconsecutive part numbers](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html). At level 2 in this example, the object provides a count only. QuantumCheck leaves the missing number open until a list supports it.
 
-Run the rest of the examples or generate a report locally.
+Run all cases or generate the ten-night report locally.
 
 ```sh
 mkdir -p work
 python3 -m quantumcheck cases
-python3 -m quantumcheck example M02 > work/example.json
+python3 -m quantumcheck example C03 > work/example.json
 python3 -m quantumcheck report work/example.json --level 2 \
-  --customer "Example Manufacturing" --provider "Example MSP" --format html > work/example.html
+  --organization "Example Manufacturing" --reviewer "Internal IT" --format html > work/example.html
 python3 -B -m unittest discover -s tests -t .
 ```
 
 ## Why the schedule matters
 
-[AWS documents the TLS key exchange field in CloudTrail](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.PQ-TLS.html). It tells you what S3 observed on a request. A schedule adds a separate count of the work the customer expected.
+[AWS documents the TLS key exchange field in CloudTrail](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.PQ-TLS.html). It tells you what S3 observed on a request. A schedule adds a separate count of the uploads your team expected.
 
 In case C01, eight of ten uploads show hybrid exchange, one is classical and one is unknown. Remove the last two records and the observed share rises from 80% to 100%. In C03, the schedule still shows ten uploads due. Compare C03 with C04 to see why the distinction matters.
 
@@ -70,7 +86,7 @@ python3 -m quantumcheck collect --all-s3 --logs work/logs --out work/observed.js
 python3 -m quantumcheck review work/observed.json --level 1
 ```
 
-For scheduled coverage, use one planned key per run in an S3 general purpose bucket. Have the customer agree to the schedule in advance and independently preserve the trail. Collect a complete `GetObjectAttributes` answer for each finished object. Verify the bucket, key and version when you collect it. The filename alone cannot establish provenance.
+For scheduled coverage, use one planned key per run in an S3 general purpose bucket. Save the schedule in advance and preserve the trail independently. An authorized team member needs access to gather the AWS evidence, even though the review itself runs offline. Collect a complete `GetObjectAttributes` answer for each finished object. Verify the bucket, key and version when you collect it. The filename alone cannot establish provenance.
 
 ```sh
 python3 -m quantumcheck collect --plan work/plan.json --logs work/logs \
@@ -78,7 +94,7 @@ python3 -m quantumcheck collect --plan work/plan.json --logs work/logs \
 python3 -m quantumcheck inspect work/bundle.json
 python3 -m quantumcheck review work/bundle.json --level 2
 python3 -m quantumcheck report work/bundle.json --level 2 \
-  --customer "Customer name" --provider "Provider name" > work/report.md
+  --organization "Organization name" --reviewer "Review team" > work/report.md
 ```
 
 - `collect` reads local `.json` and `.json.gz` CloudTrail files. It records file hashes, keeps events for planned destinations across the supplied time range, and flags unresolved writes. Choose a new output file for each review.
@@ -86,7 +102,7 @@ python3 -m quantumcheck report work/bundle.json --level 2 \
 - Level 3 adds `--receipts work/receipts.json` to collection and `--level 3` to review. The optional [example uploader](examples/level3_upload.py) sends real data to S3 using boto3. Use only synthetic files in an authorized test account.
 - `review` exits with 0 for SUPPORTED, 1 for HOLD and 2 for input errors. A missing evidence source never lowers the requested level. `case` and `report` return 0 when they successfully produce output, even on HOLD.
 
-See the [AWS validation walkthrough](docs/AWS_VALIDATION.md) for inputs and the [Markdown report](samples/executive_report_hold.md) for the customer view. For a local command-line installation, use `python3 -m pip install .` in an isolated environment.
+The [AWS validation walkthrough](docs/AWS_VALIDATION.md) covers evidence collection. Compare the [missing part report](samples/executive_report_hold.pdf) with the [matching evidence report](samples/executive_report_supported.pdf). For a local command-line installation, use `python3 -m pip install .` in an isolated environment.
 
 ## What the result means
 
@@ -99,6 +115,6 @@ See the [AWS validation walkthrough](docs/AWS_VALIDATION.md) for inputs and the 
 
 ## Validation and contributing
 
-The 28 cases document expected behavior. Live interoperability, review time and accuracy remain unmeasured. Independent reviewers can [test the workflow](docs/PILOT.md) and [share counts and findings](.github/ISSUE_TEMPLATE/field-report.md), including negative results. Never post customer evidence.
+The 28 cases document expected behavior. Live interoperability, review time and accuracy remain unmeasured. IT teams can [try one job](docs/PILOT.md). Security researchers can [test the method](docs/RESEARCH.md) and [share counts and findings](.github/ISSUE_TEMPLATE/field-report.md), including negative results. Never post private evidence.
 
 Developed with AI assistance. See [contributing](CONTRIBUTING.md), [changes](CHANGELOG.md), [citation](CITATION.cff) and [notice](NOTICE). Licensed under [Apache 2.0](LICENSE).

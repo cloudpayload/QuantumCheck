@@ -1,6 +1,8 @@
 # Contributing
 
-Field results are the most useful contribution right now. If you run [the AWS validation procedure](docs/AWS_VALIDATION.md) or a pilot, please file a field report from the issue templates, including results that are unfavorable to the method.
+Small and midsize business IT teams can [review one scheduled job](docs/PILOT.md) and share which dates or requests needed follow-up. Security researchers can [reproduce the paired cases](docs/RESEARCH.md) or document a counterexample with fictional data.
+
+Use the [field report](.github/ISSUE_TEMPLATE/field-report.md) for aggregate, authorized observations. Negative results are useful. Report a suspected incorrect approval [privately](SECURITY.md).
 
 ## Working on the code
 

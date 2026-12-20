@@ -1,8 +1,6 @@
-"""Turn a review result into a short report a provider can hand to its customer.
+"""Turn a review result into a short report for an organization or research team.
 
-The technical report from the engine carries no customer identifiers. This one
-is different: it names the customer's own run labels and dates, so share it
-only with that customer.
+This report includes run labels and dates. Share it only with authorized readers.
 
 The wording here never upgrades a result. A HOLD is reported as open, level 1
 never claims coverage, and evidence that was not evaluated is listed as such.
@@ -103,7 +101,7 @@ PLAIN = {
         "Retrieve and compare the original log files."),
     "upload event missing": (
         "No log record was found for this upload.",
-        "Retrieve the missing record, or confirm that the upload did not run."),
+        "Compare the job history, object version and original trail for this date."),
     "upload repeated": (
         "This object was uploaded more than once during the window.",
         "Find out why the upload ran again."),
@@ -133,8 +131,8 @@ PLAIN = {
     "part repeated": (
         "This part was uploaded more than once.", "Find out why, and review each attempt."),
     "part event missing": (
-        "Amazon S3 holds more parts than the cloud log shows. A part upload has no log record.",
-        "Retrieve the missing log record."),
+        "A part upload has no log record in the supplied evidence.",
+        "Retrieve the missing log record if available. Check the S3 part list."),
     "more parts than the object holds": (
         "The cloud log shows more part numbers than Amazon S3 reports for the object.",
         "Find out which parts were replaced or left out at completion."),
@@ -217,7 +215,7 @@ STEP_NAMES = {START: "Start request", END: "Completion request", PUT: "Upload re
 
 
 def plain(reason):
-    return PLAIN.get(reason, (f"Evidence needs review: {reason}.", "Review the technical report."))
+    return PLAIN.get(reason, (f"Evidence needs review: {reason}.", "Check the review details."))
 
 
 def _where(step):
@@ -232,8 +230,7 @@ def _blocks(bundle, result, customer, provider, prepared, sample):
     plan = bundle["plan"]
     blocks = [("h1", "Hybrid TLS evidence review")]
     if sample or bundle.get("synthetic") is True:
-        blocks.append(("note", "SAMPLE. Generated from fictional data. "
-                               "This is not a record of any real customer or provider."))
+        blocks.append(("note", "SAMPLE. Generated from fictional data. For demonstration only."))
     period = "not stated"
     if level == 1:
         try:
@@ -249,10 +246,10 @@ def _blocks(bundle, result, customer, provider, prepared, sample):
         ("Subject", "Recorded S3 requests" if level == 1 else "Scheduled uploads to Amazon S3"), ("Review period (UTC)", period),
         ("Level of review", f"{level} of 3, {LEVELS[level]}")]))
 
-    blocks.append(("p", "Hybrid key exchange combines classical and post-quantum methods. "
-                        "This review checks the TLS connection that ends at Amazon S3."))
+    blocks.append(("p", "This review checks whether the TLS connection to Amazon S3 used both "
+                        "classical and post-quantum key exchange."))
 
-    # Findings, in the customer's own run labels.
+    # Findings use the run labels in the supplied schedule.
     attached, findings = set(), []
     for job in result["jobs"]:
         if job["linked"]:
@@ -272,18 +269,58 @@ def _blocks(bundle, result, customer, provider, prepared, sample):
     count = len(findings) + len(general)
 
     blocks.append(("h2", "Result"))
+    if level >= 2 and result["planned"]:
+        runs = "upload" if result["planned"] == 1 else "uploads"
+        requests = "request" if result["observed"] == 1 else "requests"
+        blocks.append(("p", f"{result['linked']} of {result['planned']} scheduled {runs} "
+                            "matched the technical checks. "
+                            f"{result['hybrid']} of {result['observed']} recorded upload "
+                            f"{requests} showed hybrid key exchange."))
     if held:
-        blocks.append(("strong", "We cannot confirm this yet. "
+        blocks.append(("strong", "HOLD. We cannot confirm this yet. "
                                  + ("1 finding needs" if count == 1 else f"{count} findings need")
                                  + " review."))
-        blocks.append(("p", "This result concerns the evidence about how data travelled to "
-                            "Amazon S3. It says nothing about whether a backup succeeded. "
-                            "Keep your backups running while we resolve it."))
+        blocks.append(("p", "Keep your backups running. Check the findings below before "
+                            "reporting coverage. This result cannot establish whether a "
+                            "backup succeeded."))
     else:
-        blocks.append(("strong", HEADLINE[level]))
+        blocks.append(("strong", "SUPPORTED. " + HEADLINE[level]))
         blocks.append(("p", result["claim"]))
     blocks.append(("p", result["limits"]))
 
+    if held:
+        blocks.append(("h2", "What needs attention"))
+        if general:
+            blocks.append(("table", ("Finding", "Next step"), general))
+        if findings:
+            blocks.append(("table", ("Scheduled upload", "Where", "Finding", "Next step"),
+                           findings))
+
+    coverage = {"not assessed": "Not assessed at this level",
+                "established": "Established for every scheduled upload",
+                "not established": "Not established"}[result["coverage"]]
+    rows = []
+    if level >= 2:
+        rows += [("Scheduled uploads in scope", str(result["planned"])),
+                 ("Scheduled uploads matching the technical checks",
+                  f"{result['linked']} of {result['planned']}")]
+        total = sum(j["parts_in_object"] for j in result["jobs"])
+        matched = sum(j["parts_matched"] for j in result["jobs"])
+        if total:
+            rows.append(("Part uploads matched against S3 counts", f"{matched} of {total}"))
+    rows += [("Upload requests found in the cloud log", str(result["observed"])),
+             ("Using hybrid post-quantum key exchange",
+              f"{result['hybrid']} of {result['observed']}"),
+             ("Using classical key exchange", str(result["classical"])),
+             ("Key exchange unknown", str(result["unknown"])),
+             ("Coverage of scheduled uploads at this level", coverage)]
+    reads = result["reads"]
+    if sum(reads.values()):
+        rows.append(("Downloads and other reads recorded",
+                     f"{sum(reads.values())} ({reads['classical']} over a classical connection)"))
+    blocks += [("h2", "Counts and coverage"), ("table", ("Measure", "Result"), rows)]
+
+    blocks.append(("h2", "Review levels"))
     # One line per level, so an observed result is never mistaken for coverage.
     by_level = []
     for k in LEVELS:
@@ -299,40 +336,7 @@ def _blocks(bundle, result, customer, provider, prepared, sample):
             basis = f"{r['linked']} of {r['planned']} scheduled uploads matched the technical checks."
         by_level.append((f"{k}. {LEVELS[k]}", MEANING[k],
                          "Supported" if r["decision"] == "SUPPORTED" else "Open", basis))
-    blocks.append(("table", ("Level", "What it establishes", "Result", "Basis"), by_level))
-
-    coverage = {"not assessed": "Not assessed at this level",
-                "established": "Established for every scheduled upload",
-                "not established": "Not established"}[result["coverage"]]
-    rows = []
-    if level >= 2:
-        rows += [("Scheduled uploads in scope", str(result["planned"])),
-                 ("Scheduled uploads matching the technical checks",
-                  f"{result['linked']} of {result['planned']}")]
-    if level >= 2:
-        total = sum(j["parts_in_object"] for j in result["jobs"])
-        matched = sum(j["parts_matched"] for j in result["jobs"])
-        if total:
-            rows.append(("Part uploads matched against S3 counts", f"{matched} of {total}"))
-    rows += [("Upload requests found in the cloud log", str(result["observed"])),
-             ("Using hybrid post-quantum key exchange",
-              f"{result['hybrid']} of {result['observed']}"),
-             ("Using classical key exchange", str(result["classical"])),
-             ("Key exchange unknown", str(result["unknown"])),
-             ("Coverage of scheduled uploads at this level", coverage)]
-    reads = result["reads"]
-    if sum(reads.values()):
-        rows.append(("Downloads and other reads recorded",
-                     f"{sum(reads.values())} ({reads['classical']} over a classical connection)"))
-    blocks += [("h2", "At a glance"), ("table", ("Measure", "Result"), rows)]
-
-    if held:
-        blocks.append(("h2", "What needs attention"))
-        if general:
-            blocks.append(("table", ("Finding", "Next step"), general))
-        if findings:
-            blocks.append(("table", ("Scheduled upload", "Where", "Finding", "Next step"),
-                           findings))
+    blocks.append(("table", ("Level", "What it checks", "Result", "Basis"), by_level))
 
     sources = bundle.get("sources") or {}
     files = sources.get("files")
@@ -349,9 +353,9 @@ def _blocks(bundle, result, customer, provider, prepared, sample):
         return "Used"
 
     blocks += [("h2", "Evidence used"), ("table", ("Source", "Expected custodian", "Status"), [
-        ("Cloud log (AWS CloudTrail data events)", "Customer or separate audit team",
+        ("Cloud log (AWS CloudTrail data events)", "Log owner or independent audit team",
          log_note if bundle["logs"] else "Not supplied"),
-        ("Agreed schedule", "Customer", status("schedule", bool(plan), level >= 2)),
+        ("Agreed schedule", "Job owner", status("schedule", bool(plan), level >= 2)),
         ("Amazon S3 object facts", "Amazon S3, collected by the reviewer",
          status("object facts", bool(bundle["objects"]), level >= 2)),
         ("Uploader receipts", "Upload operator",
@@ -409,9 +413,10 @@ STYLE = ("body{font:15px/1.45 Arial,sans-serif;color:#152f47;max-width:820px;mar
          "border-bottom:1px solid #c8ced6;padding-bottom:4px}table{border-collapse:collapse;"
          "width:100%;margin:10px 0}td,th{border:1px solid #c8ced6;padding:6px 9px;"
          "text-align:left;vertical-align:top}th{background:#e3f2f0}td{overflow-wrap:anywhere}.result{font-size:17px;"
-         "font-weight:bold}.note{border:2px solid #9a3412;padding:8px 12px;color:#9a3412;"
+         "font-weight:bold;color:#006552}.hold{color:#8b3d12}"
+         ".note{border:1px solid #9a3412;padding:8px 12px;color:#9a3412;"
          "font-weight:bold}.small{color:#57606a;font-size:13px;margin-top:28px}"
-         "@page{size:letter;margin:16mm 15mm;@bottom-right{content:counter(page);font:10px Arial}}h2{break-after:avoid}table,tr{break-inside:avoid}"
+         "@page{size:letter;margin:16mm 15mm;@bottom-left{content:'QuantumCheck    /    S3 upload review';font:10px Arial;color:#57606a}@bottom-right{content:counter(page);font:10px Arial}}h2{break-after:avoid}table,tr{break-inside:avoid}"
          "@media print{body{margin:0;padding:0 1px;max-width:none;font-size:12px}"
          "h1{font-size:22px}h2{font-size:15.5px;margin-top:18px}td,th{padding:4px 8px}"
          "table{margin:7px 0}p{margin:8px 0}}")
@@ -427,7 +432,8 @@ def _html(blocks, title):
         if kind in ("h1", "h2"):
             out.append(f"<{kind}>{esc(content)}</{kind}>")
         elif kind == "strong":
-            out.append(f'<p class="result">{esc(content)}</p>')
+            css = "result hold" if content.startswith("HOLD.") else "result"
+            out.append(f'<p class="{css}">{esc(content)}</p>')
         elif kind in ("note", "small"):
             out.append(f'<p class="{kind}">{esc(content)}</p>')
         elif kind == "ul":
@@ -445,7 +451,7 @@ def _html(blocks, title):
 
 
 def render(bundle, result, customer, provider, prepared=None, fmt="md", sample=False):
-    """Return the customer report as Markdown or HTML text."""
+    """Return the review report as Markdown or HTML text."""
     if fmt not in ("md", "html"):
         raise ValueError("Format must be md or html")
     missing = [r for r in result["reasons"] if r not in REASONS]

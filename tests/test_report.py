@@ -1,4 +1,4 @@
-"""Checks that the customer report never says more than the review found."""
+"""Checks that the review report never says more than the review found."""
 import html
 import unittest
 
@@ -18,7 +18,7 @@ class Report(unittest.TestCase):
 
     def text(self, name, level, fmt="md", **options):
         b = self.samples[name]
-        return render(b, run(b, level), "Example Manufacturing", "Example Managed Services",
+        return render(b, run(b, level), "Example Manufacturing", "Internal IT",
                       "2026-12-20", fmt, **options)
 
     def test_every_reason_has_plain_wording(self):

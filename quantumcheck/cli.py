@@ -91,11 +91,13 @@ def parser():
     i = sub.add_parser("inspect", help="Count the operations, key exchanges and fields in a bundle")
     i.add_argument("bundle", type=Path)
 
-    t = sub.add_parser("report", help="Write a customer report from a local bundle")
+    t = sub.add_parser("report", help="Write a review report from a local bundle")
     t.add_argument("bundle", type=Path)
     t.add_argument("--level", **level)
-    t.add_argument("--customer", required=True)
-    t.add_argument("--provider", required=True)
+    t.add_argument("--organization", "--customer", required=True,
+                   help="Organization or research group receiving the report")
+    t.add_argument("--reviewer", "--provider", required=True,
+                   help="Person or team preparing the report")
     t.add_argument("--prepared", help="Report date, YYYY-MM-DD. Defaults to today.")
     t.add_argument("--format", choices=("md", "html"), default="md")
     t.add_argument("--sample", action="store_true", help="Mark the report as a fictional sample")
@@ -145,7 +147,7 @@ def main(argv=None):
             return 0
         if args.command == "report":
             bundle = load(args.bundle)
-            print(render(bundle, run(bundle, args.level), args.customer, args.provider,
+            print(render(bundle, run(bundle, args.level), args.organization, args.reviewer,
                          args.prepared, args.format, args.sample), end="")
             return 0
         size = args.size_mib * MIB if args.size_mib is not None else args.size_gib * GIB

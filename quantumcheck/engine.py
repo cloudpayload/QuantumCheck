@@ -12,8 +12,8 @@ missing, the decision is HOLD and the reason says what is missing.
      Says nothing about uploads that are absent from the export.
 
   2  Corroborated coverage
-     Input: the customer's schedule, CloudTrail events from a trail the
-     customer controls, and what S3 reports about each finished object.
+     Input: the agreed schedule, CloudTrail events from a trail the
+     organization controls, and what S3 reports about each finished object.
      Compares the scheduled runs, logged operations and S3 part counts.
      Needs no change to the upload client.
 
@@ -51,9 +51,9 @@ CLAIMS = {
 LIMITS = {
     1: ("Says nothing about uploads that are missing from the export. Coverage of scheduled "
         "uploads is not assessed at this level."),
-    2: ("A part count alone cannot prove which parts were included. "
-        "Cannot see a transmission that left no log record, such as an attempt that never "
-        "reached S3. Does not cover a connection that ends at a proxy, or any download."),
+    2: ("An unlogged attempt can escape detection. A part count alone cannot identify "
+        "the individual parts. This level excludes downloads and connections that end "
+        "at a proxy."),
     3: ("Relies on receipts supplied by the uploader. Cannot detect activity that the receipts, "
         "the log and the object facts all omit. Does not cover a connection that ends at a "
         "proxy, or any download."),

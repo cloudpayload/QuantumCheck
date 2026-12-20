@@ -42,13 +42,14 @@ class CommandLine(unittest.TestCase):
         self.assertEqual(len(out.splitlines()), len(cases()) + 1)
 
     def test_published_sample_reports_match_the_code(self):
-        for case, level, stem in (("M01", 2, "executive_report_supported"),
+        for case, level, stem in (("C03", 2, "scheduled_uploads"),
+                                  ("M01", 2, "executive_report_supported"),
                                   ("M02", 2, "executive_report_hold")):
             bundle = self.save(f"{case}.json", cases()[case])
             for fmt in ("md", "html"):
-                code, out, _ = call("report", bundle, "--level", str(level), "--customer",
-                                    "Example Manufacturing Co.", "--provider",
-                                    "Example Managed Services", "--prepared", "2026-12-20",
+                code, out, _ = call("report", bundle, "--level", str(level), "--organization",
+                                    "Example Manufacturing Co.", "--reviewer",
+                                    "Internal IT", "--prepared", "2026-12-20",
                                     "--format", fmt, "--sample")
                 self.assertEqual(code, 0)
                 published = (ROOT / "samples" / f"{stem}.{fmt}").read_text(encoding="utf-8")
@@ -158,7 +159,7 @@ class CommandLine(unittest.TestCase):
 
     def test_version(self):
         code, out, _ = call("--version")
-        self.assertEqual((code, out.strip()), (0, "0.4.0"))
+        self.assertEqual((code, out.strip()), (0, "0.4.1"))
 
 
 if __name__ == "__main__":

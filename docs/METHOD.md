@@ -4,7 +4,7 @@ This document states what QuantumCheck claims, what evidence each claim needs, a
 
 ## The question
 
-A customer asks whether its scheduled uploads to Amazon S3 used hybrid post-quantum key exchange. Hybrid key exchange combines a traditional method with a post-quantum one. It matters for long-lived secrets because [someone could record encrypted traffic today and try to decrypt it years later](https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography).
+An organization asks whether its scheduled uploads to Amazon S3 used hybrid post-quantum key exchange. Hybrid key exchange combines a traditional method with a post-quantum one. It matters for long-lived secrets because [someone could record encrypted traffic today and try to decrypt it years later](https://www.nist.gov/cybersecurity-and-privacy/what-post-quantum-cryptography).
 
 [Amazon S3 records the key exchange of each request in CloudTrail](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.PQ-TLS.html), in `tlsDetails.keyExchange`. A count of those records answers a question about the requests that were logged. It cannot answer a question about the uploads that were due, because missing records can change both the denominator and the apparent success rate.
 
@@ -12,8 +12,8 @@ A customer asks whether its scheduled uploads to Amazon S3 used hybrid post-quan
 
 | Source | Held by | Used from | What it contributes |
 |---|---|---|---|
-| Cloud log | Customer or a separate audit team, through a CloudTrail trail they control | Level 1 | Which requests reached S3 and the key exchange of each |
-| Schedule | Customer | Level 2 | Which uploads were due, where, by whom and when. Fixed before the logs are read |
+| Cloud log | The organization or a separate audit team, through a CloudTrail trail they control | Level 1 | Which requests reached S3 and the key exchange of each |
+| Schedule | Job owner | Level 2 | Which uploads were due, where, by whom and when. Fixed before the logs are read |
 | Object facts | Amazon S3, collected by the reviewer with `GetObjectAttributes` | Level 2 | How many parts the finished object has and when it was last written |
 | Receipts | Upload operator | Level 3 | The request ID, retry count and completion list the client itself saw |
 
@@ -96,7 +96,7 @@ From level 2 upward the bundle's `scope` must hold five true statements. An abse
 - Missing evidence for the chosen level is a reason to hold, never a reason to drop to a lower level.
 - Coverage is reported as established only together with a SUPPORTED decision at level 2 or 3.
 - An unreadable or malformed input is an error with no decision. It is never treated as empty.
-- Every reason the engine can give is listed in `REASONS`, and each has plain wording for the customer report.
+- Every reason the engine can give is listed in `REASONS`, and each has plain wording in the review report.
 
 ## Assumptions about AWS behavior
 

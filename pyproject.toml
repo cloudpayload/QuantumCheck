@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "quantumcheck"
-version = "0.4.0"
+version = "0.4.1"
 description = "Evidence review for hybrid post-quantum TLS on scheduled Amazon S3 uploads"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -15,6 +15,7 @@ keywords = ["post-quantum cryptography", "TLS", "Amazon S3", "CloudTrail", "audi
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Information Technology",
+    "Intended Audience :: Science/Research",
     "Intended Audience :: System Administrators",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.10",

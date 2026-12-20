@@ -1,33 +1,35 @@
 # Hybrid TLS evidence review
 
-> **SAMPLE. Generated from fictional data. This is not a record of any real customer or provider.**
+> **SAMPLE. Generated from fictional data. For demonstration only.**
 
 |  |  |
 |---|---|
 | Prepared for | Example Manufacturing Co. |
-| Prepared by | Example Managed Services |
+| Prepared by | Internal IT |
 | Date | 2026-12-20 |
 | Subject | Scheduled uploads to Amazon S3 |
 | Review period (UTC) | 2026-12-10T02:00:00Z to 2026-12-10T03:00:00Z |
 | Level of review | 2 of 3, Corroborated coverage |
 
-Hybrid key exchange combines classical and post-quantum methods. This review checks the TLS connection that ends at Amazon S3.
+This review checks whether the TLS connection to Amazon S3 used both classical and post-quantum key exchange.
 
 ## Result
 
-**We cannot confirm this yet. 1 finding needs review.**
+0 of 1 scheduled upload matched the technical checks. 33 of 33 recorded upload requests showed hybrid key exchange.
 
-This result concerns the evidence about how data travelled to Amazon S3. It says nothing about whether a backup succeeded. Keep your backups running while we resolve it.
+**HOLD. We cannot confirm this yet. 1 finding needs review.**
 
-A part count alone cannot prove which parts were included. Cannot see a transmission that left no log record, such as an attempt that never reached S3. Does not cover a connection that ends at a proxy, or any download.
+Keep your backups running. Check the findings below before reporting coverage. This result cannot establish whether a backup succeeded.
 
-| Level | What it establishes | Result | Basis |
+An unlogged attempt can escape detection. A part count alone cannot identify the individual parts. This level excludes downloads and connections that end at a proxy.
+
+## What needs attention
+
+| Scheduled upload | Where | Finding | Next step |
 |---|---|---|---|
-| 1. Observed encryption | Key exchange on recorded requests. No statement about uploads missing from the log. | Supported | 33 of 33 recorded upload requests used hybrid key exchange. |
-| 2. Corroborated coverage | Schedule, recorded operations and S3 object facts agree. | Open | 0 of 1 scheduled uploads matched the technical checks. |
-| 3. Request-level verification | Each logged request also matches a client receipt. | Not requested |  |
+| job-1 (2026-12-10) | Part upload | A part upload has no log record in the supplied evidence. | Retrieve the missing log record if available. Check the S3 part list. |
 
-## At a glance
+## Counts and coverage
 
 | Measure | Result |
 |---|---|
@@ -40,18 +42,20 @@ A part count alone cannot prove which parts were included. Cannot see a transmis
 | Key exchange unknown | 0 |
 | Coverage of scheduled uploads at this level | Not established |
 
-## What needs attention
+## Review levels
 
-| Scheduled upload | Where | Finding | Next step |
+| Level | What it checks | Result | Basis |
 |---|---|---|---|
-| job-1 (2026-12-10) | Part upload | Amazon S3 holds more parts than the cloud log shows. A part upload has no log record. | Retrieve the missing log record. |
+| 1. Observed encryption | Key exchange on recorded requests. No statement about uploads missing from the log. | Supported | 33 of 33 recorded upload requests used hybrid key exchange. |
+| 2. Corroborated coverage | Schedule, recorded operations and S3 object facts agree. | Open | 0 of 1 scheduled uploads matched the technical checks. |
+| 3. Request-level verification | Each logged request also matches a client receipt. | Not requested |  |
 
 ## Evidence used
 
 | Source | Expected custodian | Status |
 |---|---|---|
-| Cloud log (AWS CloudTrail data events) | Customer or separate audit team | Used |
-| Agreed schedule | Customer | Used |
+| Cloud log (AWS CloudTrail data events) | Log owner or independent audit team | Used |
+| Agreed schedule | Job owner | Used |
 | Amazon S3 object facts | Amazon S3, collected by the reviewer | Used |
 | Uploader receipts | Upload operator | Supplied, not evaluated at this level |
 
@@ -63,4 +67,4 @@ A part count alone cannot prove which parts were included. Cannot see a transmis
 - Activity outside the supplied evidence and review period.
 - Any requirement to be met under a law, contract or standard. This is an evidence review, not a certification.
 
-*Produced with QuantumCheck 0.4.0. Keep the evidence and this report private.*
+*Produced with QuantumCheck 0.4.1. Keep the evidence and this report private.*

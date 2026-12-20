@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.1
+
+- Add a walkthrough for small and midsize businesses, including a fictional ten-night S3 review with two missing log records.
+- Add a security research guide and a comparison report backed by automated tests.
+- Introduce `--organization` and `--reviewer` as report labels. Existing `--customer` and `--provider` commands still work.
+- Clarify the limits and follow-up steps in reports. The review rules and the results of all 28 cases are unchanged.
+
 ## 0.4.0
 
 Initial QuantumCheck technical preview.

@@ -1,6 +1,6 @@
 # Validation against a real AWS account
 
-This procedure tests the method on two uploads in an isolated sandbox. Allow time for log delivery and validation. It uses the unmodified AWS CLI as the upload client, so levels 1 and 2 are tested the way a customer would use them.
+This procedure tests the method on two uploads in an isolated sandbox. Allow time for log delivery and validation. It uses the unmodified AWS CLI as the upload client, so levels 1 and 2 are tested with an ordinary upload client.
 
 **This procedure has not been run by the project.** The commands follow the AWS documentation linked beside them. Check each one against your own environment before running it. Record what happens in [VALIDATION_RECORD.md](VALIDATION_RECORD.md), including anything that fails.
 
@@ -112,7 +112,7 @@ Save this as `plan.json`, with your own values. Replace `YOUR-RUN-ID` with the g
 ]
 ```
 
-In a real review the customer writes the schedule before the run. Here you are writing it afterwards, which is one reason this is a test of mechanics and not a review.
+In a real review, the job owner saves the schedule before the run. Here you record it afterwards to test the mechanics. Do not treat this exercise as independent evidence of coverage.
 
 ## 6. Wait, then fetch and validate the logs
 

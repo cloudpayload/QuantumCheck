@@ -1,33 +1,29 @@
 # Hybrid TLS evidence review
 
-> **SAMPLE. Generated from fictional data. This is not a record of any real customer or provider.**
+> **SAMPLE. Generated from fictional data. For demonstration only.**
 
 |  |  |
 |---|---|
 | Prepared for | Example Manufacturing Co. |
-| Prepared by | Example Managed Services |
+| Prepared by | Internal IT |
 | Date | 2026-12-20 |
 | Subject | Scheduled uploads to Amazon S3 |
 | Review period (UTC) | 2026-12-10T02:00:00Z to 2026-12-10T03:00:00Z |
 | Level of review | 2 of 3, Corroborated coverage |
 
-Hybrid key exchange combines classical and post-quantum methods. This review checks the TLS connection that ends at Amazon S3.
+This review checks whether the TLS connection to Amazon S3 used both classical and post-quantum key exchange.
 
 ## Result
 
-**Scheduled uploads matched the log and S3 object checks.**
+1 of 1 scheduled upload matched the technical checks. 34 of 34 recorded upload requests showed hybrid key exchange.
+
+**SUPPORTED. Scheduled uploads matched the log and S3 object checks.**
 
 The recorded upload requests used hybrid key exchange on the S3 connection. The schedule, observed operations and S3 object facts agree for each run.
 
-A part count alone cannot prove which parts were included. Cannot see a transmission that left no log record, such as an attempt that never reached S3. Does not cover a connection that ends at a proxy, or any download.
+An unlogged attempt can escape detection. A part count alone cannot identify the individual parts. This level excludes downloads and connections that end at a proxy.
 
-| Level | What it establishes | Result | Basis |
-|---|---|---|---|
-| 1. Observed encryption | Key exchange on recorded requests. No statement about uploads missing from the log. | Supported | 34 of 34 recorded upload requests used hybrid key exchange. |
-| 2. Corroborated coverage | Schedule, recorded operations and S3 object facts agree. | Supported | 1 of 1 scheduled uploads matched the technical checks. |
-| 3. Request-level verification | Each logged request also matches a client receipt. | Not requested |  |
-
-## At a glance
+## Counts and coverage
 
 | Measure | Result |
 |---|---|
@@ -40,12 +36,20 @@ A part count alone cannot prove which parts were included. Cannot see a transmis
 | Key exchange unknown | 0 |
 | Coverage of scheduled uploads at this level | Established for every scheduled upload |
 
+## Review levels
+
+| Level | What it checks | Result | Basis |
+|---|---|---|---|
+| 1. Observed encryption | Key exchange on recorded requests. No statement about uploads missing from the log. | Supported | 34 of 34 recorded upload requests used hybrid key exchange. |
+| 2. Corroborated coverage | Schedule, recorded operations and S3 object facts agree. | Supported | 1 of 1 scheduled uploads matched the technical checks. |
+| 3. Request-level verification | Each logged request also matches a client receipt. | Not requested |  |
+
 ## Evidence used
 
 | Source | Expected custodian | Status |
 |---|---|---|
-| Cloud log (AWS CloudTrail data events) | Customer or separate audit team | Used |
-| Agreed schedule | Customer | Used |
+| Cloud log (AWS CloudTrail data events) | Log owner or independent audit team | Used |
+| Agreed schedule | Job owner | Used |
 | Amazon S3 object facts | Amazon S3, collected by the reviewer | Used |
 | Uploader receipts | Upload operator | Supplied, not evaluated at this level |
 
@@ -57,4 +61,4 @@ A part count alone cannot prove which parts were included. Cannot see a transmis
 - Activity outside the supplied evidence and review period.
 - Any requirement to be met under a law, contract or standard. This is an evidence review, not a certification.
 
-*Produced with QuantumCheck 0.4.0. Keep the evidence and this report private.*
+*Produced with QuantumCheck 0.4.1. Keep the evidence and this report private.*

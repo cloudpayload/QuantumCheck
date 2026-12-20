@@ -100,14 +100,14 @@ class Documents(unittest.TestCase):
                       read("docs/VALIDATION_RECORD.md"))
         self.assertIn("This procedure has not been run by the project",
                       read("docs/AWS_VALIDATION.md"))
-        for name in ("executive_report_supported", "executive_report_hold"):
+        for name in ("scheduled_uploads", "executive_report_supported", "executive_report_hold"):
             for suffix in ("md", "html"):
                 self.assertIn("SAMPLE. Generated from fictional data",
                               read(f"samples/{name}.{suffix}"))
 
     def test_sample_pdfs_are_present(self):
         # The PDFs are printed from the HTML samples, so only their presence is checked here.
-        for name in ("executive_report_supported.pdf", "executive_report_hold.pdf"):
+        for name in ("scheduled_uploads.pdf", "executive_report_supported.pdf", "executive_report_hold.pdf"):
             self.assertEqual((ROOT / "samples" / name).read_bytes()[:5], b"%PDF-")
 
     def test_every_level_and_reason_is_documented(self):
