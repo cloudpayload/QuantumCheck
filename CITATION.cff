@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "QuantumCheck"
+abstract: >-
+  Evidence review for hybrid post-quantum TLS on scheduled Amazon S3 uploads.
+  The tool separates three claims: observed encryption, corroborated coverage
+  and request-level verification. It holds a decision open whenever the evidence
+  for the chosen level is incomplete.
+authors:
+  - family-names: Srivastava
+    given-names: Saurabh
+    orcid: "https://orcid.org/0009-0005-9397-3788"
+version: 0.4.0
+repository-code: "https://github.com/cloudpayload/QuantumCheck"
+license: Apache-2.0
+keywords:
+  - post-quantum cryptography
+  - TLS
+  - Amazon S3
+  - AWS CloudTrail
+  - audit evidence

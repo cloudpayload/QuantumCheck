@@ -1,0 +1,104 @@
+# QuantumCheck
+
+**All 33 recorded requests used hybrid post-quantum TLS. Can you close the migration ticket?**
+
+A small manufacturer sends its design archive to Amazon S3 every night. Its managed service provider sees 33 hybrid requests in CloudTrail. The stored object has 32 parts. Even without a retry, S3 needs 32 part uploads, one start and one completion. **At least one request is missing from the evidence.** The provider has a specific reason to keep the ticket open.
+
+QuantumCheck is a free, offline Python tool for managed service providers (MSPs) and security teams. It compares scheduled S3 uploads with CloudTrail data events, S3 object metadata and optional client receipts. A small business can keep a short report showing what its provider checked, where evidence is missing and what to do next.
+
+> **Technical preview.** Version 0.4.0. Every shipped case is synthetic, including the example above. No run against a live AWS account has been recorded yet. See the [validation record](docs/VALIDATION_RECORD.md).
+
+[Sample report with a missing part (PDF)](samples/executive_report_hold.pdf) · [Sample report with matching evidence (PDF)](samples/executive_report_supported.pdf) · [Method](docs/METHOD.md) · [MSP pilot guide](docs/PILOT.md)
+
+## Try it in a minute
+
+From the repository root, use Python 3.10 or later. The offline commands need no AWS credentials, installation or third-party packages.
+
+```sh
+python3 -m quantumcheck case M02 --level 1
+python3 -m quantumcheck case M02 --level 2
+python3 -m quantumcheck case M02 --level 3
+```
+
+| Review | What the same evidence says |
+|---|---|
+| **1. Observed encryption** | **SUPPORTED.** All 33 logged upload requests used hybrid key exchange on the connection to S3. |
+| **2. Corroborated coverage** | **HOLD.** The schedule calls for one upload. S3 reports 32 parts. Only 31 distinct part uploads appear in the log. |
+| **3. Request-level verification** | **HOLD.** The client's completion list identifies part 17. Its receipt has no matching event. |
+
+S3 [allows nonconsecutive part numbers](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html). At level 2 in this example, the object provides a count only. QuantumCheck leaves the missing number open until a list supports it.
+
+Run the rest of the examples or generate a report locally.
+
+```sh
+mkdir -p work
+python3 -m quantumcheck cases
+python3 -m quantumcheck example M02 > work/example.json
+python3 -m quantumcheck report work/example.json --level 2 \
+  --customer "Example Manufacturing" --provider "Example MSP" --format html > work/example.html
+python3 -B -m unittest discover -s tests -t .
+```
+
+## Why the schedule matters
+
+[AWS documents the TLS key exchange field in CloudTrail](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.PQ-TLS.html). It tells you what S3 observed on a request. A schedule adds a separate count of the work the customer expected.
+
+In case C01, eight of ten uploads show hybrid exchange, one is classical and one is unknown. Remove the last two records and the observed share rises from 80% to 100%. In C03, the schedule still shows ten uploads due. Compare C03 with C04 to see why the distinction matters.
+
+| Case | What the evidence holds | Hybrid / recorded | Uploads linked | Parts matched / in object | Level 1 | Level 2 | Level 3 |
+|---|---|---:|---:|---:|---|---|---|
+| C03 | Ten uploads due, events for eight | 8/8 | 8/10 | | SUPPORTED | HOLD | HOLD |
+| C04 | Eight uploads due, all present | 8/8 | 8/8 | | SUPPORTED | SUPPORTED | SUPPORTED |
+| C05 | One key written twice, one never | 8/8 | 6/8 | | SUPPORTED | HOLD | HOLD |
+| M01 | Clean upload in 32 parts | 34/34 | 1/1 | 32/32 | SUPPORTED | SUPPORTED | SUPPORTED |
+| M02 | One part record missing | 33/33 | 0/1 | 31/32 | SUPPORTED | HOLD | HOLD |
+| M10 | Completion record missing | 33/33 | 0/1 | 32/32 | SUPPORTED | HOLD | HOLD |
+| M13 | Part 16 appears twice, only 31 distinct parts | 34/34 | 0/1 | 30/32 | SUPPORTED | HOLD | HOLD |
+| M14 | Receipts and log agree, S3 reports 33 parts | 34/34 | 0/1 | 32/33 | SUPPORTED | HOLD | HOLD |
+| M04 | Cloud record complete, one receipt missing | 34/34 | 1/1 | 32/32 | SUPPORTED | SUPPORTED | HOLD |
+| M07 | Cloud record complete, client retried once | 34/34 | 1/1 | 32/32 | SUPPORTED | SUPPORTED | HOLD |
+| M16 | Clean upload, later download over classical TLS | 34/34 | 1/1 | 32/32 | SUPPORTED | SUPPORTED | SUPPORTED |
+
+The table shows technical matches at level 2. A separate custody or scope concern can still put the whole review on hold. [See all 28 cases](samples/results.csv) or [read the assumptions and prior work](docs/METHOD.md).
+
+## Review local evidence
+
+For a first look at an export you already limited to the right scope, use level 1.
+
+```sh
+python3 -m quantumcheck collect --all-s3 --logs work/logs --out work/observed.json
+python3 -m quantumcheck review work/observed.json --level 1
+```
+
+For scheduled coverage, use one planned key per run in an S3 general purpose bucket. Have the customer agree to the schedule in advance and independently preserve the trail. Collect a complete `GetObjectAttributes` answer for each finished object. Verify the bucket, key and version when you collect it. The filename alone cannot establish provenance.
+
+```sh
+python3 -m quantumcheck collect --plan work/plan.json --logs work/logs \
+  --objects work/objects --scope work/scope.json --out work/bundle.json
+python3 -m quantumcheck inspect work/bundle.json
+python3 -m quantumcheck review work/bundle.json --level 2
+python3 -m quantumcheck report work/bundle.json --level 2 \
+  --customer "Customer name" --provider "Provider name" > work/report.md
+```
+
+- `collect` reads local `.json` and `.json.gz` CloudTrail files. It records file hashes, keeps events for planned destinations across the supplied time range, and flags unresolved writes. Choose a new output file for each review.
+- Level 2 requires the reviewer to confirm the direct connection, stable scope, independent custody, settled delivery and reviewed export. These are human statements. The program cannot authenticate them.
+- Level 3 adds `--receipts work/receipts.json` to collection and `--level 3` to review. The optional [example uploader](examples/level3_upload.py) sends real data to S3 using boto3. Use only synthetic files in an authorized test account.
+- `review` exits with 0 for SUPPORTED, 1 for HOLD and 2 for input errors. A missing evidence source never lowers the requested level. `case` and `report` return 0 when they successfully produce output, even on HOLD.
+
+See the [AWS validation walkthrough](docs/AWS_VALIDATION.md) for inputs and the [Markdown report](samples/executive_report_hold.md) for the customer view. For a local command-line installation, use `python3 -m pip install .` in an isolated environment.
+
+## What the result means
+
+**SUPPORTED** means the supplied evidence passed the selected checks. **HOLD** means review the findings before making that claim. Keep backups running. A missing event alone says nothing about whether the backup succeeded.
+
+- The measurement covers the TLS connection ending at S3. A TLS-terminating proxy, an AWS service caller, or a missing key exchange field can limit what you know. Client-side encryption and storage encryption require separate review.
+- A count alone cannot prove part identity. Attempts missing from every source, including retries or overwritten parts, may escape detection. Report reads separately. The tool cannot establish restorability, regulatory compliance or organization-wide post-quantum readiness.
+- The tool runs locally. CloudTrail data events, storage, S3 requests and reviewer time can cost money. Use the [cost worksheet](docs/COSTS.md) to estimate the logging portion.
+- Keep evidence private, including `inspect` output, names in reports and client identifiers. Use fictional records when [reporting a problem](SECURITY.md).
+
+## Validation and contributing
+
+The 28 cases document expected behavior. Live interoperability, review time and accuracy remain unmeasured. Independent reviewers can [test the workflow](docs/PILOT.md) and [share counts and findings](.github/ISSUE_TEMPLATE/field-report.md), including negative results. Never post customer evidence.
+
+Developed with AI assistance. See [contributing](CONTRIBUTING.md), [changes](CHANGELOG.md), [citation](CITATION.cff) and [notice](NOTICE). Licensed under [Apache 2.0](LICENSE).
