@@ -1,10 +1,14 @@
 # QuantumCheck
 
-**Eight out of eight logged uploads used hybrid TLS. What if ten were scheduled?**
+**Ten uploads scheduled. Only eight in the log.**
 
-QuantumCheck is a free, open-source tool that helps small and midsize businesses find gaps in post-quantum TLS evidence for Amazon S3 uploads. Security researchers can use 28 reproducible cases to test what cloud logs can tell us about those uploads.
+A small manufacturer sends its designs to Amazon S3 each night. All ten files are there. The log shows post-quantum protection for eight transfers. What about the other two?
 
-Imagine a small manufacturer that archives its designs every night. Its log shows eight uploads, all using hybrid key exchange. Its schedule shows ten. QuantumCheck points the IT team to the two nights that need investigation. The missing records alone cannot tell anyone whether the files arrived or which connection they used.
+QuantumCheck is a free, open-source tool that compares your upload schedule, AWS CloudTrail logs and S3 file details. It shows your IT team which dates to investigate. A missing log entry alone cannot tell you whether a transfer failed or how it was protected.
+
+**[View the one-page sample (PDF)](samples/QuantumCheck_Sample.pdf)** · **[Download the interactive sample (HTML)](https://github.com/cloudpayload/QuantumCheck/raw/refs/heads/main/samples/QuantumCheck_Sample.html?download=1)**
+
+Open the downloaded HTML file in your browser. It starts at Level 2 with ten uploads due. Switch to eight to see why the same log gives a different result. All six examples work offline without an AWS account.
 
 > **Technical preview.** Version 0.4.1. Every shipped case is synthetic, including the example above. No run against a live AWS account has been recorded yet. See the [validation record](docs/VALIDATION_RECORD.md).
 
