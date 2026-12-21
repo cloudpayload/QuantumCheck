@@ -4,6 +4,25 @@
 
 All exercises run offline with Python 3.10 or later. You can [read the paired results](../samples/research_comparison.md) before running them. The [method](METHOD.md) defines the three review levels and the [case generator](../quantumcheck/examples.py) defines the fixtures.
 
+## Reproduce the two-upload comparison
+
+The [AWS record](VALIDATION_RECORD.md) describes one maintainer-run pilot and two changes made to separate copies of its records. The exercise here generates new, fictional inputs. It tests whether the collector and decision rules distinguish a gap from a classical exchange.
+
+```sh
+python3 -m examples.pilot_replay
+python3 -m unittest tests.test_pilot_replay -v
+```
+
+| Synthetic input | Hybrid / observed | Matching parts / stored | Jobs linked | Level 1 | Level 2 |
+|---|---:|---:|---:|---|---|
+| Original pattern | 35/35 | 32/32 | 2/2 | SUPPORTED | HOLD |
+| Remove one part event | 34/34 | 31/32 | 1/2 | SUPPORTED | HOLD |
+| Change one part to classical | 34/35 | 31/32 | 1/2 | HOLD | HOLD |
+
+The schedule and S3 metadata stay fixed. The second row loses a record. The third retains all 32 part events, but one fails the TLS check. In both variants, inspect the reason for the multipart job. The matching count alone cannot distinguish them.
+
+All five reviewer confirmations remain unset, as they were in the solo pilot. Level 2 therefore stays on hold even in the first row. The replay uses no private evidence, AWS credentials or client receipts. It tests the decision logic and makes no network calls.
+
 ## 1. Reproduce the baseline
 
 From the repository root, record the commit and interpreter version, then compare the generated CSV with the published results.

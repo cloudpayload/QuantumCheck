@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A live Amazon S3 pilot and a controlled test show how a missing part record can leave the hybrid TLS rate at 100%.">
+<title>QuantumCheck | Amazon S3 pilot results | December 20, 2026</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #112e3b;
+  --teal: #006e60;
+  --muted: #405d68;
+  --line: #c8d9d8;
+  --warn: #834007;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: #eef4f3; color: var(--ink); font: 16px/1.48 "DM Sans", Arial, sans-serif }
+article { margin: 2rem auto; max-width: 920px; background: white; padding: clamp(18px, 6vw, 60px) }
+h1, h2, p, figure { margin: 0 }
+h1, h2 { font-family: Manrope, "DM Sans", Arial, sans-serif; letter-spacing: -.035em; line-height: 1.18 }
+header, footer, .brand { display: flex; justify-content: space-between; align-items: center; gap: .65rem }
+header { border-bottom: 1px solid var(--line); padding-bottom: 1rem; margin-bottom: 1.65rem }
+header, footer { flex-wrap: wrap; color: var(--muted); font-size: .92rem }
+.brand { font: 800 1.4rem/1 Manrope, Arial, sans-serif; letter-spacing: -.05em; color: var(--ink) }
+.accent, a { color: var(--teal) }
+a { font-weight: 700; text-underline-offset: 3px }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px }
+.label { font-size: .8rem; font-weight: 800; text-transform: uppercase; letter-spacing: .105em; color: var(--teal) }
+h1 { font-size: clamp(1.95rem, 5vw, 2.75rem); margin: .4rem 0 .7rem }
+.intro { font-size: 1.15rem; color: var(--muted) }
+figure { margin: 1.4rem 0 }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem }
+.side { background: #eaf6f2; border-top: 4px solid var(--teal); padding: 1.1rem 1.3rem }
+.control { background: #fff5e5; border-color: var(--warn) }
+.control .label, .warning { color: var(--warn) }
+.percent { font: 800 2.7rem/1.1 Manrope, Arial, sans-serif; letter-spacing: -.045em; margin: .35rem 0 .15rem }
+.count { margin-top: .9rem; font-weight: bold }
+.parts { width: 100%; height: 15px; display: block; margin-top: .4rem }
+figcaption { margin-top: .65rem; font-size: .91rem; color: var(--muted) }
+h2 { font-size: 1.4rem; margin-bottom: .4rem }
+code { font: .93em ui-monospace, "DejaVu Sans Mono", monospace; overflow-wrap: anywhere }
+.summary { margin: .9rem 0 1.1rem }
+.row { border-top: 1px solid var(--line); display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; padding: .65rem 0 }
+.row strong { font-weight: 800 }
+.action { border-left: 4px solid var(--teal); padding: .15rem 0 .15rem 1rem }
+footer { margin-top: 1.45rem; padding-top: .85rem; border-top: 1px solid var(--line) }
+@media screen and (max-width: 700px) {
+  article { margin: 0 }
+  .pair, .row { grid-template-columns: 1fr }
+  .row { gap: .15rem }
+  header, footer { align-items: flex-start; flex-direction: column }
+}
+@page { size: letter; margin: .48in .56in }
+@media print {
+  html { font-size: 14.5px }
+  body { font-size: 1rem; line-height: 1.39; background: white; print-color-adjust: exact; -webkit-print-color-adjust: exact }
+  article { margin: 0; padding: 0; max-width: none }
+  h1 { font-size: 2.72rem }
+  .brand svg { width: 30px; height: 30px }
+  header { margin-bottom: 1.35rem }
+}
+</style>
+</head>
+<body>
+<main>
+<article>
+<header>
+  <div class="brand">
+    <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <path d="M35 18.7A16.3 16.3 0 1 1 18.7 2.4a16 16 0 0 1 10.9 4.25" stroke="#122f3e" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="m12 18.5 5.4 5.4L35 6.3M27.3 27.3l9.9 9.9" stroke="#007865" stroke-width="4.55" stroke-linejoin="round" stroke-linecap="round"/>
+    </svg>
+    <span>Quantum<span class="accent">Check</span></span>
+  </div>
+  <span>Amazon S3 pilot &nbsp; / &nbsp; <time datetime="2026-12-20">December 20, 2026</time></span>
+</header>
+<p class="label">Post-quantum security &nbsp; / &nbsp; Field report</p>
+<h1>Can a 100% result hide a gap?</h1>
+<p class="intro">All 35 logged upload requests used hybrid post-quantum TLS on the connection to Amazon S3. When we removed one part record from a copy of the log, the percentage stayed at 100%. QuantumCheck spotted the gap by comparing the log with S3’s part count.</p>
+<figure>
+  <div class="pair">
+    <div class="side">
+      <p class="label">Live AWS test</p>
+      <p class="percent">100%</p>
+      <p>35 of 35 logged requests used hybrid TLS.</p>
+      <p class="count">32 of 32 part records present</p>
+      <svg class="parts" viewBox="0 0 318 14" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 7H318" stroke="#007767" stroke-width="14" stroke-dasharray="8 2"/>
+      </svg>
+    </div>
+    <div class="side control">
+      <p class="label">Controlled test &nbsp; / &nbsp; Edited copy</p>
+      <p class="percent">100%</p>
+      <p>34 of 34 logged requests used hybrid TLS.</p>
+      <p class="count warning">31 of 32 part records present</p>
+      <svg class="parts" viewBox="0 0 318 14" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 7H308" stroke="#007767" stroke-width="14" stroke-dasharray="8 2"/>
+        <rect x="311" y="1" width="6" height="12" stroke="#914707" fill="white" stroke-width="2"/>
+      </svg>
+    </div>
+  </div>
+  <figcaption>Each block represents one part record. Only the edited copy has a gap. Both original uploads succeeded.</figcaption>
+</figure>
+<section>
+  <h2>What the live test established</h2>
+  <p>The project maintainer uploaded two test files in an isolated AWS account. The 1 MiB file took one request. The 256 MiB file took 34 requests to start the upload, send 32 parts and finish it. QuantumCheck matched both files to the schedule.</p>
+  <div class="summary">
+    <div class="row">
+      <strong class="accent">Level 1 &nbsp; SUPPORTED</strong>
+      <p>CloudTrail reported <code>X25519MLKEM768</code> for every recorded upload request. None showed classical or unknown key exchange.</p>
+    </div>
+    <div class="row">
+      <strong class="warning">Level 2 &nbsp; HOLD</strong>
+      <p>The original logs showed no missing parts. Five checks remained unconfirmed, including independent custody of the evidence.</p>
+    </div>
+    <div class="row">
+      <strong>Level 3 &nbsp; Untested</strong>
+      <p>The pilot did not collect individual request receipts from the upload client.</p>
+    </div>
+    <div class="row">
+      <strong>Log integrity</strong>
+      <p>The AWS CLI verified all 6 delivered log files and all 4 digests. This checks for changes to those files. It cannot establish that AWS recorded every request.</p>
+    </div>
+  </div>
+</section>
+<p class="action"><strong>Before closing a review,</strong> match each scheduled upload to its S3 object. For multipart uploads, compare the distinct part records in the log with the part count S3 reports.</p>
+<footer>
+  <span>QuantumCheck 0.4.1 &nbsp; / &nbsp; AWS CLI 2.44.0 &nbsp; / &nbsp; us-east-1</span>
+  <a href="https://github.com/cloudpayload/QuantumCheck/blob/main/docs/VALIDATION_RECORD.md">View the validation record</a>
+</footer>
+</article>
+</main>
+</body>
+</html>

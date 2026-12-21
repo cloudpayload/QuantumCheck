@@ -6,6 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from quantumcheck import __version__
 from quantumcheck.cli import load, main
 from quantumcheck.examples import build, cases
 
@@ -159,7 +160,7 @@ class CommandLine(unittest.TestCase):
 
     def test_version(self):
         code, out, _ = call("--version")
-        self.assertEqual((code, out.strip()), (0, "0.4.1"))
+        self.assertEqual((code, out.strip()), (0, __version__))
 
 
 if __name__ == "__main__":

@@ -93,21 +93,58 @@ class Documents(unittest.TestCase):
 
     def test_status_is_stated_honestly(self):
         readme = read("README.md")
-        for phrase in ("Every shipped case is synthetic", "No run against a live AWS account",
-                       "Developed with AI assistance"):
-            self.assertIn(phrase, readme)
-        self.assertIn("No validation against a live AWS account has been recorded",
-                      read("docs/VALIDATION_RECORD.md"))
-        self.assertIn("This procedure has not been run by the project",
-                      read("docs/AWS_VALIDATION.md"))
+        record = read("docs/VALIDATION_RECORD.md")
+        guide = read("docs/AWS_VALIDATION.md")
+        for text in (readme, guide):
+            self.assertIn("VALIDATION_RECORD.md", text)
+            self.assertIn("python3 -m examples.pilot_replay", text)
+        self.assertIn("Developed with AI assistance", readme)
+        self.assertIn("fictional data", readme)
+        self.assertIn("private wrapper", guide)
+        self.assertIn("QuantumCheck 0.4.1", record)
+        self.assertIn("6/6 log files and 4/4 digest files", record)
+        self.assertIn("Controlled changes to copies", record)
+        for level, status in ((1, "SUPPORTED"), (2, "HOLD"), (3, "Untested")):
+            self.assertIn(f"| Level {level} · {LEVELS[level]} | {status} |", record)
+        for path in ("README.md", "docs/VALIDATION_RECORD.md", "docs/METHOD.md",
+                     "samples/QuantumCheck_Sample.html"):
+            self.assertNotRegex(read(path), r"(?i)no (live AWS validation|run against a live AWS|"
+                                r"validation against a live AWS)|none of these has been confirmed")
         for name in ("scheduled_uploads", "executive_report_supported", "executive_report_hold"):
             for suffix in ("md", "html"):
                 self.assertIn("SAMPLE. Generated from fictional data",
                               read(f"samples/{name}.{suffix}"))
 
+    def test_pilot_comparison_matches_replay(self):
+        from examples.pilot_replay import scenarios
+        from quantumcheck.cli import run
+
+        guide = read("docs/RESEARCH.md")
+        readme = read("README.md")
+        demo = read("samples/QuantumCheck_Sample.html")
+        pilot = read("samples/AWS_Pilot.html")
+        self.assertIn("pilot.html", demo)
+        self.assertIn("VALIDATION_RECORD.md", pilot)
+        labels = {"Baseline": "Original pattern", "Missing event": "Remove one part event",
+                  "Classical part": "Change one part to classical"}
+        for name, replay in scenarios().items():
+            one, two = run(replay, 1), run(replay, 2)
+            hybrid = "{hybrid}/{observed}".format(**one)
+            parts = "{parts_matched}/{parts_in_object}".format(**two["jobs"][1])
+            jobs = "{linked}/{planned}".format(**two)
+            with self.subTest(name=name):
+                row = [labels[name], hybrid, parts, jobs, one["decision"], two["decision"]]
+                self.assertIn("| " + " | ".join(row) + " |", guide)
+                if name != "Classical part":
+                    self.assertIn(f"| {hybrid} | 100% | {parts} |", readme)
+                    for page in (demo, pilot):
+                        for count in (hybrid, parts):
+                            self.assertIn(count.replace("/", " of "), page)
+
     def test_sample_pdfs_are_present(self):
         # The PDFs are printed from the HTML samples, so only their presence is checked here.
-        for name in ("scheduled_uploads.pdf", "executive_report_supported.pdf", "executive_report_hold.pdf"):
+        for name in ("scheduled_uploads.pdf", "executive_report_supported.pdf",
+                     "executive_report_hold.pdf", "QuantumCheck_Sample.pdf", "AWS_Pilot.pdf"):
             self.assertEqual((ROOT / "samples" / name).read_bytes()[:5], b"%PDF-")
 
     def test_every_level_and_reason_is_documented(self):

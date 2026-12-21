@@ -2,7 +2,9 @@
 
 This procedure tests the method on two uploads in an isolated sandbox. Allow time for log delivery and validation. It uses the unmodified AWS CLI as the upload client, so levels 1 and 2 are tested with an ordinary upload client.
 
-**This procedure has not been run by the project.** The commands follow the AWS documentation linked beside them. Check each one against your own environment before running it. Record what happens in [VALIDATION_RECORD.md](VALIDATION_RECORD.md), including anything that fails.
+The [first live pilot](VALIDATION_RECORD.md) used a private wrapper around QuantumCheck 0.4.1 and AWS CLI 2.44.0. It exercised the two upload types below. The maintainer did not run this manual walkthrough verbatim. Before repeating it, check the commands against your environment and record any failures as well as successes.
+
+For a quick offline exercise, run `python3 -m examples.pilot_replay` from the repository root. The replay generates fictional data. It cannot verify a real TLS connection or validate CloudTrail digests.
 
 ## Before you start
 

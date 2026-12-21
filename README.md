@@ -1,16 +1,35 @@
 # QuantumCheck
 
-**Ten uploads scheduled. Only eight in the log.**
+**Every logged request used hybrid TLS. Is an upload record missing?**
 
-A small manufacturer sends its designs to Amazon S3 each night. All ten files are there. The log shows post-quantum protection for eight transfers. What about the other two?
+QuantumCheck is a free, open-source tool for small and midsize businesses and security researchers. It compares scheduled Amazon S3 uploads with AWS CloudTrail logs and the files S3 actually holds. It flags gaps that a percentage calculated from the log alone can hide.
 
-QuantumCheck is a free, open-source tool that compares your upload schedule, AWS CloudTrail logs and S3 file details. It shows your IT team which dates to investigate. A missing log entry alone cannot tell you whether a transfer failed or how it was protected.
+**[Try the interactive sample](https://cloudpayload.github.io/QuantumCheck/)** · **[Read the live AWS pilot (PDF)](samples/AWS_Pilot.pdf)** · **[Review the evidence](docs/VALIDATION_RECORD.md)**
 
-**[Open the interactive sample](https://cloudpayload.github.io/QuantumCheck/)** · **[View the one-page sample (PDF)](samples/QuantumCheck_Sample.pdf)**
+## How 100% can hide a missing record
 
-The sample opens in your browser at Level 2. Switch from ten scheduled uploads to eight to see why the same log gives a different result. You can explore all six examples without an AWS account.
+In a live AWS sandbox, the project maintainer uploaded two files. The first took one request. The larger file took 34 requests to start the upload, transfer 32 parts and finish it. All 35 recorded requests used hybrid post-quantum key exchange on the connection to S3.
 
-> **Technical preview.** Version 0.4.1. Every shipped case is synthetic, including the example above. No run against a live AWS account has been recorded yet. See the [validation record](docs/VALIDATION_RECORD.md).
+Then we removed **one part record from a copy**. The hybrid percentage stayed at 100%. QuantumCheck flagged a gap because S3 still reported 32 parts and only 31 part records remained.
+
+| Evidence | Hybrid requests | Hybrid share | Part records / parts in S3 |
+|---|---:|---:|---:|
+| Live AWS pilot | 35/35 | 100% | 32/32 |
+| Controlled copy with one record removed | 34/34 | 100% | 31/32 |
+
+The original upload had no observed gap. A missing record is a reason to check the export and job history before closing the review. It does not show that the upload failed.
+
+> **Technical preview.** Version 0.4.2. The [December 20 pilot](docs/VALIDATION_RECORD.md) used version 0.4.1. Level 1 was **SUPPORTED**. Both jobs matched and all six delivered logs and four digests passed integrity checks. Level 2 stayed on **HOLD** because five reviewer confirmations, including independent custody, were open. Level 3 was outside the pilot.
+
+Run the [synthetic replay](examples/pilot_replay.py) from the repository root with Python 3.10 or later. It uses fictional data and needs no AWS account.
+
+```sh
+python3 -m examples.pilot_replay
+```
+
+## Start with a question
+
+The [interactive sample](https://cloudpayload.github.io/QuantumCheck/) uses fictional data. A manufacturer has ten files in S3 and eight upload records. Switch the schedule from ten nights to eight and see how the same log supports two different conclusions. [Download the one-page sample](samples/QuantumCheck_Sample.pdf).
 
 | Choose a starting point | First question | Example result |
 |---|---|---|
@@ -119,6 +138,6 @@ The [AWS validation walkthrough](docs/AWS_VALIDATION.md) covers evidence collect
 
 ## Validation and contributing
 
-The 28 cases document expected behavior. Live interoperability, review time and accuracy remain unmeasured. IT teams can [try one job](docs/PILOT.md). Security researchers can [test the method](docs/RESEARCH.md) and [share counts and findings](.github/ISSUE_TEMPLATE/field-report.md), including negative results. Never post private evidence.
+The 28 cases document expected behavior using synthetic data. One [maintainer-run AWS pilot](docs/VALIDATION_RECORD.md) established interoperability for the tested setup. Field accuracy, independent replication and typical review time remain open questions. IT teams can [try one job](docs/PILOT.md). Security researchers can [test the method](docs/RESEARCH.md) and [share counts and findings](.github/ISSUE_TEMPLATE/field-report.md), including negative results. Never post private evidence.
 
 Developed with AI assistance. See [contributing](CONTRIBUTING.md), [changes](CHANGELOG.md), [citation](CITATION.cff) and [notice](NOTICE). Licensed under [Apache 2.0](LICENSE).

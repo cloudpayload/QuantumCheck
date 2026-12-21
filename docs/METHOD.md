@@ -100,7 +100,7 @@ From level 2 upward the bundle's `scope` must hold five true statements. An abse
 
 ## Assumptions about AWS behavior
 
-None of these has been confirmed on live data by this project. Each entry says what happens if the assumption is false.
+The [December 20 AWS pilot](VALIDATION_RECORD.md#what-the-pilot-tested) records which assumptions held for two uploads in one sandbox. The table below describes how the tool handles contrary evidence. Other clients, caller types and network paths still need testing.
 
 | # | Assumption | Basis | If it is false |
 |---|---|---|---|

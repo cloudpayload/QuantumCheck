@@ -47,6 +47,6 @@ python3 -m quantumcheck cost --size-gib 10 --usd-per-100k 0.10 --other-events 5
 
 ## Measuring what you cannot estimate
 
-`quantumcheck collect` prints the number of log files, their total size and the average stored bytes per record. Multiply the bytes by your storage price and retention period for the log storage cost. For this project the figure is unmeasured, because no live run has been recorded.
+`quantumcheck collect` prints the number of log files, their total size and the average stored bytes per record. Multiply the bytes by your storage price and retention period for the log storage cost. The [first AWS pilot](VALIDATION_RECORD.md) did not measure average stored bytes per record. Dividing a compressed evidence archive by 35 would also count digests, reports and other files.
 
 For the sandbox exercise, count the events actually delivered and apply your rate. For a field study, report the time it took to obtain access, prepare the evidence and review the findings separately. The project has no measured savings to report.

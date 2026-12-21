@@ -6,6 +6,10 @@ Start with a job your IT team understands, such as a nightly export of design fi
 
 [Open the fictional report](../samples/scheduled_uploads.pdf). It shows ten planned uploads and eight matches. Ask your IT team to check December 18 and 19 in the original logs and the job history. Keep the schedule intact while they investigate. A missing record by itself cannot establish whether a backup failed.
 
+[See the live AWS pilot (PDF)](../samples/AWS_Pilot.pdf) for a different question. The larger file had 32 parts. Removing one log entry from a copy left every recorded request looking protected. Comparing the log with the file in S3 exposed the gap.
+
+If your team sees this, keep the job running. Ask IT to check the original delivery window, log filters and job history. Record what remains unknown before approving the transfer review.
+
 ## For IT teams
 
 Start with the example below. It works offline. AWS permissions are needed only when you gather evidence from your own account.
