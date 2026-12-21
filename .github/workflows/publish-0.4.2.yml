@@ -1,0 +1,39 @@
+name: Publish QuantumCheck v0.4.2
+on:
+  push:
+    branches: [release/v0.4.2]
+
+permissions: {}
+
+jobs:
+  publish:
+    # Run only for the first advance of this branch from the tested commit.
+    if: github.repository == 'cloudpayload/QuantumCheck' && github.event.before == '966b48c15e2427e5b73cec8b9579e26d1c050596'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    steps:
+      - name: Create the release at the tested commit on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.4.2 \
+            --repo cloudpayload/QuantumCheck \
+            --target 966b48c15e2427e5b73cec8b9579e26d1c050596 \
+            --title 'QuantumCheck 0.4.2 | One missing record. Still 100%.' \
+            --notes-file - <<'NOTES'
+          ## A missing record can leave the hybrid rate at 100%
+
+          In a maintainer-run AWS pilot using QuantumCheck 0.4.1, both scheduled S3 uploads matched. All 35 recorded requests used hybrid TLS. The AWS CLI verified six delivered logs and four digests. Level 1 was supported. Level 2 remained on hold because five reviewer confirmations, including independent custody, were open.
+
+          Removing one part record from a copy left 34 of 34 requests using hybrid TLS. QuantumCheck flagged the gap because only 31 of 32 parts had evidence. The original log contained all 32 part records.
+
+          ## New in 0.4.2
+
+          - [One-page pilot report](https://cloudpayload.github.io/QuantumCheck/pilot.html) and [validation record](https://github.com/cloudpayload/QuantumCheck/blob/v0.4.2/docs/VALIDATION_RECORD.md)
+          - [Interactive demo](https://cloudpayload.github.io/QuantumCheck/) for small and midsize businesses
+          - [Offline replay](https://github.com/cloudpayload/QuantumCheck/blob/v0.4.2/docs/RESEARCH.md) with synthetic data and new regression tests. Run `python3 -m examples.pilot_replay` from the repository root with Python 3.10 or newer.
+
+          All 28 original case results are unchanged. The release includes no private AWS records.
+          NOTES
