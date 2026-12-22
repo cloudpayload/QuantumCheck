@@ -178,6 +178,15 @@ footer .top{font-size:15px;flex-wrap:wrap;padding-block:25px}
 @media(max-width:520px){header .repo{display:none}.intro h1{font-size:clamp(40px,11.5vw,58px)}.hero .buttons,.pair .buttons{flex-direction:column;align-items:center;gap:17px}.buttons .primary{width:100%}.sub{text-align:center}.demo{padding:17px}.tabs{gap:3px;margin-top:15px}.tabs button{font-size:12.5px}.command{font-size:13px}.experiment,.run{padding:17px}.checks>div{grid-template-columns:25px 1fr}.checks h3{font-size:20px}.verdict p{font-size:15px}}
 @media(max-width:380px){.demo{padding:13px}.eyebrow{letter-spacing:.6px}.logo{font-size:19px}.navbutton{padding:7px 9px}.verdict h2{font-size:18px}.primary{padding-inline:11px}.switch button{font-size:12px}.tabs button{font-size:12px}.tabs{padding:3px}.top{gap:6px}.intro h1{font-size:11.4vw}}
 @media print{.top nav,.buttons,.copy,.command button,.skip{display:none}.hero,.pair,.coverage,.community{padding:16px 0}.demo,.experiment,.checks>div,.scope,.run{break-inside:avoid}*{print-color-adjust:exact}}
+.hero>*,.pair>*,.tabs>*,.switch>*,.command>*,.values>*,.checks>*,.art{min-width:0}
+.hero{grid-template-columns:minmax(0,1.01fr) minmax(0,1fr)}
+.pair{grid-template-columns:minmax(0,1fr) minmax(0,1.09fr)}
+@media(max-width:1180px){.hero{grid-template-columns:minmax(0,.98fr) minmax(0,1fr)}}
+@media(max-width:990px){.hero,.pair{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.tabs button{min-height:44px}.switch button{min-height:44px}}
+.why{font-size:17px;color:var(--muted);max-width:83ch;margin:0 0 32px}
+.why a{font-weight:bold;text-decoration:underline;text-underline-offset:3px;color:var(--green)}
+@media(max-width:730px){.why{font-size:16px;margin-bottom:23px}}
 
 </style>
 <script>if (['#review','#answer','#about','#compare','#case','#story','#live-heading'].includes(location.hash)) location.replace('sample.html'+location.hash);</script>
@@ -293,6 +302,7 @@ footer .top{font-size:15px;flex-wrap:wrap;padding-block:25px}
 </section>
 <section id="coverage" class="wrap coverage">
  <div class="rowtitle"><div><span class="eyebrow">AWS pilot &nbsp; / &nbsp; 1.3.0</span><h2>What can you verify?</h2></div><a href="report.html" class="link">Open the full sample report <svg><use href="#right"/></svg></a></div>
+ <p class="why">Payroll records may need to stay private for decades. Someone could save an encrypted transfer today and try to read it with a future quantum computer. <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.PQ-TLS.html">Hybrid key exchange</a> combines traditional and post-quantum methods when the connection starts.</p>
  <div class="checks">
  <div><span>01</span><h3>File transfers</h3><p>Check sampled S3 uploads and downloads. See where records show hybrid or traditional protection and where the evidence runs out.</p></div>
  <div><span>02</span><h3>Applications</h3><p>Trace a transfer to a likely Lambda function, EC2 server or job you’ve named. Shared identities can leave the sender unknown.</p></div>
