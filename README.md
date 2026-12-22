@@ -1,44 +1,94 @@
-# QuantumCheck
+[![QuantumCheck | Post-quantum readiness for AWS, for small businesses and their IT providers](docs/quantumcheck.svg)](https://cloudpayload.github.io/QuantumCheck/)
 
-**Every logged request used hybrid TLS. Is an upload record missing?**
+# How was your last backup protected?
 
-QuantumCheck is a free, open-source tool for small and midsize businesses and security researchers. It compares scheduled Amazon S3 uploads with AWS CloudTrail logs and the files S3 actually holds. It flags gaps that a percentage calculated from the log alone can hide.
+Last night’s payroll backup says **Complete**. Can your IT provider show whether the transfer used protection designed to withstand future quantum attacks?
+
+QuantumCheck helps small businesses and managed service providers (MSPs) check what happened on the way to Amazon S3. See which transfers used hybrid post-quantum protection, trace a concern to a likely application and give the person who runs it a specific next step.
 
 [![Join the QuantumCheck Pilot](docs/join-quantumcheck-pilot.svg)](https://quantumcheck-pilot.ss2usa.chatgpt.site/)
 
-Verify your email to download the **QuantumCheck 1.3.0 AWS pilot**. Try it with fictional data first. The source code and interactive sample below remain open to everyone.
+**[Explore the interactive demo](https://cloudpayload.github.io/QuantumCheck/#demo)** · **[Open the sample AWS report](https://cloudpayload.github.io/QuantumCheck/report.html)** · **[Read the pilot guide](docs/AWS-PILOT.md)**
 
-**[Try the interactive sample](https://cloudpayload.github.io/QuantumCheck/)** · **[Read the live AWS pilot (PDF)](samples/AWS_Pilot.pdf)** · **[Review the evidence](docs/VALIDATION_RECORD.md)**
+The demo and sample report use fictional data. You can open both without a sign-in, installation or AWS account. The free AWS pilot download requires email verification.
 
-## How 100% can hide a missing record
+## Which application would you check first?
 
-In a live AWS sandbox, the project maintainer uploaded two files. The first took one request. The larger file took 34 requests to start the upload, transfer 32 parts and finish it. All 35 recorded requests used hybrid post-quantum key exchange on the connection to S3.
+Imagine you have time to review one job before the next backup window. Here is what the [fictional AWS report](https://cloudpayload.github.io/QuantumCheck/report.html) shows.
 
-Then we removed **one part record from a copy**. The hybrid percentage stayed at 100%. QuantumCheck flagged a gap because S3 still reported 32 parts and only 31 part records remained.
+| Job | What the records show | What to do next |
+| --- | --- | --- |
+| **Payroll backup** | Both requests were encrypted. Only one used hybrid protection. | **Start here.** Ask the backup provider what changed between runs. Check the software and its settings, then repeat the job with test data. |
+| **Photo archive** | The one request we saw used hybrid protection. | Confirm it was the transfer you meant to check. |
+| **Invoice export** | No transfer could be confidently linked to this job. | Ask for the last run time and destination before recommending an upgrade. |
 
-| Evidence | Hybrid requests | Hybrid share | Part records / parts in S3 |
-|---|---:|---:|---:|
-| Live AWS pilot | 35/35 | 100% | 32/32 |
-| Controlled copy with one record removed | 34/34 | 100% | 31/32 |
+Hybrid protection combines a traditional method with a post-quantum method when a connection starts. It matters for records such as payroll files that may need to stay private for years. Someone who saves encrypted traffic today may be able to read it with a future quantum computer.
 
-The original upload had no observed gap. A missing record is a reason to check the export and job history before closing the review. It does not show that the upload failed.
+## Choose your starting point
 
-> **Technical preview.** Version 0.4.2. The [December 20 pilot](docs/VALIDATION_RECORD.md) used version 0.4.1. Level 1 was **SUPPORTED**. Both jobs matched and all six delivered logs and four digests passed integrity checks. Level 2 stayed on **HOLD** because five reviewer confirmations, including independent custody, were open. Level 3 was outside the pilot.
+| | AWS pilot · 1.3.0 | Open-source review · 0.4.2 |
+| --- | --- | --- |
+| **Best for** | An IT provider checking an AWS account | A team verifying scheduled uploads against its own records |
+| **Get it** | [Download the separate pilot](https://quantumcheck-pilot.ss2usa.chatgpt.site/) · Python 3.11+ | [Use the source in this repository](https://github.com/cloudpayload/QuantumCheck/tree/main) · Python 3.10+ |
+| **Start offline** | `python3 QuantumCheck.pyz aws --demo` | `python3 -m quantumcheck case C03 --level 2` |
+| **Result** | Local HTML reports with findings, likely owners and actions | A decision with supporting evidence and reasons for any hold |
+
+### Check an AWS account with the pilot
+
+After downloading `QuantumCheck.pyz`, sign in to an AWS account you are authorized to review. Run this in the download folder.
+
+```sh
+python3 QuantumCheck.pyz aws
+```
+
+The standard check is read-only. It uses your local AWS credentials and writes the reports on your computer. The pilot page never needs your AWS credentials or logs. AWS request and data retrieval charges may apply.
+
+| What the pilot examines | What you can learn |
+| --- | --- |
+| **Amazon S3 and CloudTrail** | Which sampled upload and download requests used hybrid protection, used traditional protection only or lacked enough detail. See where logging may miss activity. |
+| **Lambda, EC2 and applications you identify** | Which workload likely sent a request, when to review software or settings, and how to test the change. A [private application map](docs/AWS-PILOT.md#give-the-job-a-familiar-name) can add job names and owners. |
+| **CloudFront, load balancers and API Gateway** | Whether selected connection policies can offer post-quantum protection. A supported setting alone cannot confirm what a visitor used. |
+| **RDS, ACM and KMS** | An inventory of database instances, certificates and keys for follow-up. The list alone cannot tell you to rotate a key. |
+
+**Read the coverage notes first.** By default the pilot samples up to 120 eligible CloudTrail files over seven days in one account. Shared roles can obscure the application. A clean sample cannot establish that every transfer was recorded or that the whole business is protected.
+
+## Why a perfect score can miss a record
+
+In a [live AWS sandbox test](docs/VALIDATION_RECORD.md), two files generated 35 upload requests. One file had 32 parts. The maintainer removed one part record from a **copy** of the log and repeated the review.
+
+| Evidence reviewed | Hybrid requests | Hybrid share | Parts accounted for |
+| --- | ---: | ---: | ---: |
+| Original AWS records | 35/35 | 100% | 32/32 |
+| Copy with one record removed | 34/34 | 100% | 31/32 |
+
+Both percentages are correct. Only the comparison with the file in S3 reveals the missing record. That is a reason to investigate. It does not establish that a backup failed or that someone stole data.
+
+**[Try the schedule experiment](https://cloudpayload.github.io/QuantumCheck/sample.html)** · [See the AWS test](https://cloudpayload.github.io/QuantumCheck/pilot.html) · [Download the findings (PDF)](samples/AWS_Pilot.pdf)
+
+## Try it with your team
+
+- **Business owners** · [Take this one-page example](samples/QuantumCheck_Sample.pdf) to your IT provider. Ask them to match a recent backup to its records and explain what they could verify.
+- **IT teams and MSPs** · [Try one job](docs/AWS-PILOT.md) with permission. Tell us which recommendation you acted on and what was unclear.
+- **Security researchers** · [Reproduce the results](docs/RESEARCH.md), test the assumptions and [share your findings](.github/ISSUE_TEMPLATE/field-report.md).
+
+[Give pilot feedback](https://github.com/cloudpayload/QuantumCheck/issues/new?template=pilot-feedback.md) using fictional examples or aggregate counts. Issues are public. Keep reports, account IDs, customer names, logs and credentials private. Follow the [security policy](SECURITY.md) for sensitive issues.
+
+## Open-source documentation
+
+**Version 0.4.2.** The code in this repository reviews local evidence. The AWS pilot commands above use the separate 1.3.0 download.
+
+[Business walkthrough](docs/PILOT.md) · [Method](docs/METHOD.md) · [AWS validation](docs/AWS_VALIDATION.md) · [Logging costs](docs/COSTS.md) · [Example results](samples/results.csv)
+
+<details>
+<summary><strong>Reproduce the AWS sandbox experiment and run the example cases</strong></summary>
+
+The [December 20 validation](docs/VALIDATION_RECORD.md) used QuantumCheck 0.4.1. Level 1 was **SUPPORTED**. Both jobs matched and all six delivered logs and four digests passed integrity checks. Level 2 stayed on **HOLD** because five reviewer confirmations, including independent custody, were open. Level 3 was outside the test.
 
 Run the [synthetic replay](examples/pilot_replay.py) from the repository root with Python 3.10 or later. It uses fictional data and needs no AWS account.
 
 ```sh
 python3 -m examples.pilot_replay
 ```
-
-## Start with a question
-
-The [interactive sample](https://cloudpayload.github.io/QuantumCheck/) uses fictional data. A manufacturer has ten files in S3 and eight upload records. Switch the schedule from ten nights to eight and see how the same log supports two different conclusions. [Download the one-page sample](samples/QuantumCheck_Sample.pdf).
-
-| Choose a starting point | First question | Example result |
-|---|---|---|
-| [Small and midsize businesses](docs/PILOT.md) | Which scheduled uploads can our IT team account for? | [Two nights to investigate (PDF)](samples/scheduled_uploads.pdf) |
-| [Security researchers](docs/RESEARCH.md) | Can identical logs support different conclusions about coverage? | [Paired case results](samples/research_comparison.md) |
 
 ## Try the same log against two schedules
 
@@ -104,7 +154,13 @@ In case C01, eight of ten uploads show hybrid exchange, one is classical and one
 
 The table shows technical matches at level 2. A separate custody or scope concern can still put the whole review on hold. [See all 28 cases](samples/results.csv) or [read the assumptions and prior work](docs/METHOD.md).
 
+</details>
+
 ## Review local evidence
+
+<details>
+<summary><strong>Collect logs, match scheduled uploads and interpret the result</strong></summary>
+
 
 For a first look at an export you already limited to the right scope, use level 1.
 
@@ -140,8 +196,10 @@ The [AWS validation walkthrough](docs/AWS_VALIDATION.md) covers evidence collect
 - The tool runs locally. CloudTrail data events, storage, S3 requests and reviewer time can cost money. Use the [cost worksheet](docs/COSTS.md) to estimate the logging portion.
 - Keep evidence private, including `inspect` output, names in reports and client identifiers. Use fictional records when [reporting a problem](SECURITY.md).
 
+</details>
+
 ## Validation and contributing
 
 The 28 cases document expected behavior using synthetic data. One [maintainer-run AWS pilot](docs/VALIDATION_RECORD.md) established interoperability for the tested setup. Field accuracy, independent replication and typical review time remain open questions. IT teams can [try one job](docs/PILOT.md). Security researchers can [test the method](docs/RESEARCH.md) and [share counts and findings](.github/ISSUE_TEMPLATE/field-report.md), including negative results. Never post private evidence.
 
-Developed with AI assistance. See [contributing](CONTRIBUTING.md), [changes](CHANGELOG.md), [citation](CITATION.cff) and [notice](NOTICE). Licensed under [Apache 2.0](LICENSE).
+Created by **Saurabh Srivastava**. Developed with AI assistance. See [contributing](CONTRIBUTING.md), [changes](CHANGELOG.md), [citation](CITATION.cff) and [notice](NOTICE). Licensed under [Apache 2.0](LICENSE).

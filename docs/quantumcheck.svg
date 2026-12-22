@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 326" width="1200" height="326" role="img" aria-labelledby="title desc">
+<title id="title">QuantumCheck | Post-quantum readiness for AWS</title>
+<desc id="desc">An illustration of three transfer records. Two have check marks and one needs a closer look.</desc>
+<defs>
+  <linearGradient id="base" x2="1" y2="0.35"><stop stop-color="#082833"/><stop offset="1" stop-color="#06463e"/></linearGradient>
+  <radialGradient id="haze"><stop stop-color="#00a586" stop-opacity=".35"/><stop offset="1" stop-color="#1a916e" stop-opacity="0"/></radialGradient>
+  <linearGradient id="slab" x2="0.92" y2="0.9"><stop stop-color="#165a56"/><stop offset="1" stop-color="#0b373d"/></linearGradient>
+  <linearGradient id="lid" x2=".8" y2=".9"><stop stop-color="#3b9585"/><stop offset="1" stop-color="#125a58"/></linearGradient>
+  <linearGradient id="side"><stop stop-color="#0b3235"/><stop offset=".52" stop-color="#104548"/><stop offset=".52" stop-color="#082d37"/><stop offset="1" stop-color="#124442"/></linearGradient>
+  <pattern id="grid" width="96" height="48" patternUnits="userSpaceOnUse"><path d="M0 0 96 48M0 48 96 0" stroke="#58c7a7" stroke-opacity=".18" stroke-width=".9" fill="none"/><circle cx="48" cy="24" r="1.6" fill="#66bfa9" fill-opacity=".4"/></pattern>
+  <linearGradient id="f"><stop stop-color="white" stop-opacity="0"/><stop offset=".55" stop-color="white"/></linearGradient>
+  <mask id="fade"><path fill="url(#f)" d="M522 0H1200V326H522Z"/></mask>
+  <clipPath id="r"><rect height="326" width="1200" rx="24"/></clipPath>
+  <g id="layer" stroke-linejoin="round">
+    <path d="M0 -63 128 0V16L0 79 -128 16V0Z" fill="url(#side)" stroke="currentColor" stroke-width="1.8"/>
+    <path d="M0 -63 128 0 0 63 -128 0Z" fill="url(#slab)" stroke="currentColor" stroke-width="2"/>
+    <path d="M-107 18l5 2.5m5 2.5 5 2.5m5 2.5 5 2.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    <path d="M76 34l33-16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g id="tick"><circle r="17" fill="#063b3c" stroke="#70edbd" stroke-width="2.4"/><path d="m-8 0 5 5 11-11" stroke="#91ffd1" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none"/></g>
+</defs>
+<g clip-path="url(#r)">
+  <rect width="1200" height="326" fill="url(#base)"/>
+  <ellipse cx="941" cy="160" rx="326" ry="290" fill="url(#haze)"/>
+  <path d="M522 0H1200V326H522Z" fill="url(#grid)" mask="url(#fade)"/>
+  <g stroke-width="2.3" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M670 -5 784 52V84L888 136M977 87 1104 24V-4M980 234 1136 312H1202" stroke="#5cdab5"/>
+    <path d="M629 329 747 270V235L847 185M999 148 1091 102H1147L1202 74" stroke="#64dbb0"/>
+    <path d="M1023 178 1108 221 1207 172" stroke="#ffbd64" stroke-dasharray="6 6"/>
+  </g>
+  <g fill="#83efcd"><circle cx="784" cy="52" r="4"/><circle cx="1091" cy="102" r="4"/><circle cx="747" cy="270" r="4"/><circle cx="1104" cy="24" r="4"/></g>
+  <use href="#tick" x="1085" y="105"/><use href="#tick" x="747" y="234"/>
+  <g transform="translate(1108 221)"><circle r="17" fill="#4d3d27" stroke="#ffc06b" stroke-width="2.4"/><path d="M0 -8V2M0 8v.1" stroke="#ffcf84" stroke-width="3.5" stroke-linecap="round"/></g>
+  <g transform="translate(924 106)">
+    <use href="#layer" y="101" color="#4ac2a0"/><use href="#layer" y="51" color="#f5be69"/><use href="#layer" color="#99f4d3"/>
+    <path d="M0 -61 125 0 0 61 -125 0Z" fill="url(#lid)"/>
+    <path d="M0 -49 100 0 0 49 -100 0Z" fill="none" stroke="#9df5da" stroke-width="1.2" stroke-dasharray="3 4"/>
+    <path d="m-42 -2 29 15 57-28" fill="none" stroke="#beffe3" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g font-family="Arial,Helvetica,sans-serif">
+    <g transform="translate(63 67) scale(1.69)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="4.4">
+      <path d="M35 18.7A16.3 16.3 0 1 1 18.7 2.4a16 16 0 0 1 10.9 4.25" stroke="#f7fff9"/>
+      <path d="m12 18.5 5.4 5.4L35 6.3M27.3 27.3l9.9 9.9" stroke="#70eac0"/>
+    </g>
+    <text x="149" y="124" fill="#f6fdfb" font-size="69" letter-spacing="-3.1" font-weight="700">Quantum<tspan fill="#83ebc8">Check</tspan></text>
+    <text x="61" y="196" fill="#f6fdfb" font-size="38" letter-spacing="-1.1">Post-quantum readiness for AWS</text>
+    <text x="64" y="253" fill="#b5d8d3" font-size="23">For small businesses and their IT providers</text>
+  </g>
+</g>
+</svg>
