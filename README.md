@@ -4,6 +4,10 @@
 
 QuantumCheck is a free, open-source tool for small and midsize businesses and security researchers. It compares scheduled Amazon S3 uploads with AWS CloudTrail logs and the files S3 actually holds. It flags gaps that a percentage calculated from the log alone can hide.
 
+[![Join the QuantumCheck Pilot](docs/join-quantumcheck-pilot.svg)](https://quantumcheck-pilot.ss2usa.chatgpt.site/)
+
+Verify your email to download the **QuantumCheck 1.3.0 AWS pilot**. Try it with fictional data first. The source code and interactive sample below remain open to everyone.
+
 **[Try the interactive sample](https://cloudpayload.github.io/QuantumCheck/)** · **[Read the live AWS pilot (PDF)](samples/AWS_Pilot.pdf)** · **[Review the evidence](docs/VALIDATION_RECORD.md)**
 
 ## How 100% can hide a missing record
