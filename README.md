@@ -2,55 +2,68 @@
 
 # How was your last backup protected?
 
-Last night’s payroll backup says **Complete**. Can your IT provider show whether the transfer used protection designed to withstand future quantum attacks?
+Your IT provider says post-quantum protection is on. Last night’s payroll backup says **Complete**. Did that backup actually use it?
 
-QuantumCheck helps small businesses and managed service providers (MSPs) check what happened on the way to Amazon S3. See which transfers used hybrid post-quantum protection, trace a concern to a likely application and give the person who runs it a specific next step.
+**QuantumCheck 1.4.2** helps small businesses check the answer. The free pilot compares what your provider told you with records from Amazon Web Services (AWS). You get a short list of priorities, one message to copy for IT and the evidence behind each recommendation.
 
-[![Join the QuantumCheck Pilot](docs/join-quantumcheck-pilot.svg)](https://quantumcheck-pilot.ss2usa.chatgpt.site/)
+[![Join the QuantumCheck Pilot](docs/join-quantumcheck-pilot.svg)](https://quantumcheck.regulateaiml.com)
 
-**[Explore the interactive demo](https://cloudpayload.github.io/QuantumCheck/#demo)** · **[Open the sample AWS report](https://cloudpayload.github.io/QuantumCheck/report.html)** · **[Read the pilot guide](docs/AWS-PILOT.md)**
+**[See the 1.4.2 business report](https://cloudpayload.github.io/QuantumCheck/report.html)** · [Try the interactive demo](https://cloudpayload.github.io/QuantumCheck/#demo) · [Read the pilot guide](docs/AWS-PILOT.md)
 
-The demo and sample report use fictional data. You can open both without a sign-in, installation or AWS account. The free AWS pilot download requires email verification.
+The report and demo use fictional data. Open either without signing in or connecting to AWS. The pilot download requires an email code.
 
 ## Which application would you check first?
 
-Imagine you have time to review one job before the next backup window. Here is what the [fictional AWS report](https://cloudpayload.github.io/QuantumCheck/report.html) shows.
+In the [sample report](https://cloudpayload.github.io/QuantumCheck/report.html), the provider says payroll backups have the added protection. The records tell a more complicated story.
 
-| Job | What the records show | What to do next |
+| Business process | What AWS recorded | What to ask IT |
 | --- | --- | --- |
-| **Payroll backup** | Both requests were encrypted. Only one used hybrid protection. | **Start here.** Ask the backup provider what changed between runs. Check the software and its settings, then repeat the job with test data. |
-| **Photo archive** | The one request we saw used hybrid protection. | Confirm it was the transfer you meant to check. |
-| **Invoice export** | No transfer could be confidently linked to this job. | Ask for the last run time and destination before recommending an upgrade. |
+| **Payroll backup** | Both requests were encrypted. Only one used post-quantum protection. | **Start here.** Which job and date did you check? What explains the difference? |
+| **Photo archive** | The one request we found used the added protection. | Can you confirm it was the transfer we meant to check? |
+| **Invoice export** | No request could be confidently linked to the job. | When did it last run and where did it send the file? |
 
-Hybrid protection combines a traditional method with a post-quantum method when a connection starts. It matters for records such as payroll files that may need to stay private for years. Someone who saves encrypted traffic today may be able to read it with a future quantum computer.
+Payroll records may need to stay private for decades. Someone could save an encrypted transfer today and try to read it with a future quantum computer. Hybrid key exchange adds a post-quantum method to the traditional one when the connection starts.
+
+## What’s new in the 1.4.2 pilot
+
+- **For the owner** · Tell QuantumCheck which services handle sensitive information, how long it needs to stay private and what your provider has confirmed. The first page explains what needs attention and what remains unknown.
+- **For your IT provider** · Copy one message with the questions to follow up on. Open **Details for your IT provider** for application matches, settings to check and steps to test a fix. Nothing is sent automatically.
+- **For your next review** · The application and cryptographic inventory links workloads to transfer records and shows available information about certificates, storage and keys. Export the inventory as a [local CSV](docs/AWS-PILOT.md#export-the-inventory).
 
 ## Choose your starting point
 
-| | AWS pilot · 1.3.0 | Open-source review · 0.4.2 |
+| | Business and AWS pilot · 1.4.2 | Open-source review · 0.4.2 |
 | --- | --- | --- |
-| **Best for** | An IT provider checking an AWS account | A team verifying scheduled uploads against its own records |
-| **Get it** | [Download the separate pilot](https://quantumcheck-pilot.ss2usa.chatgpt.site/) · Python 3.11+ | [Use the source in this repository](https://github.com/cloudpayload/QuantumCheck/tree/main) · Python 3.10+ |
-| **Start offline** | `python3 QuantumCheck.pyz aws --demo` | `python3 -m quantumcheck case C03 --level 2` |
-| **Result** | Local HTML reports with findings, likely owners and actions | A decision with supporting evidence and reasons for any hold |
+| **Use it to** | Compare provider answers with evidence from one AWS account | Check scheduled S3 uploads against your own records |
+| **Get it** | [Join the pilot](https://quantumcheck.regulateaiml.com) · Python 3.11+ | [Use this repository](https://github.com/cloudpayload/QuantumCheck/tree/main) · Python 3.10+ |
+| **Try it offline** | `python3 QuantumCheck.pyz business --demo` | `python3 -m quantumcheck case C03 --level 2` |
+| **Result** | A local business report, a masked copy and an action plan | A decision with supporting evidence and reasons for any hold |
 
-### Check an AWS account with the pilot
+### Run a business review
 
-After downloading `QuantumCheck.pyz`, sign in to an AWS account you are authorized to review. Run this in the download folder.
+Download `QuantumCheck.pyz` from the pilot. Sign in locally to an AWS account you have permission to review, then run this command in the download folder.
 
 ```sh
-python3 QuantumCheck.pyz aws
+python3 QuantumCheck.pyz business
 ```
 
-The standard check is read-only. It uses your local AWS credentials and writes the reports on your computer. The pilot page never needs your AWS credentials or logs. AWS request and data retrieval charges may apply.
+Choose the account if prompted. Answer the optional questions about your services and link them to applications you recognize. Open the private HTML report on your computer. Review the masked copy before sharing.
 
-| What the pilot examines | What you can learn |
+The review is read-only. AWS request and retrieval charges may apply. The signup page never needs AWS credentials or logs.
+
+<details>
+<summary><strong>What the AWS checks cover</strong></summary>
+
+| AWS evidence | What you can learn |
 | --- | --- |
-| **Amazon S3 and CloudTrail** | Which sampled upload and download requests used hybrid protection, used traditional protection only or lacked enough detail. See where logging may miss activity. |
-| **Lambda, EC2 and applications you identify** | Which workload likely sent a request, when to review software or settings, and how to test the change. A [private application map](docs/AWS-PILOT.md#give-the-job-a-familiar-name) can add job names and owners. |
-| **CloudFront, load balancers and API Gateway** | Whether selected connection policies can offer post-quantum protection. A supported setting alone cannot confirm what a visitor used. |
-| **RDS, ACM and KMS** | An inventory of database instances, certificates and keys for follow-up. The list alone cannot tell you to rotate a key. |
+| **Amazon S3 and CloudTrail** | How sampled upload and download requests established encryption, and where logging may miss activity. |
+| **Lambda, EC2 and applications you identify** | Which workload likely sent a request and what to test next. A [private application map](docs/AWS-PILOT.md#give-the-job-a-familiar-name) can add job names and owners. |
+| **CloudFront, load balancers and API Gateway** | Whether selected settings allow post-quantum protection. A setting alone cannot confirm what a visitor used. |
+| **RDS, ACM and KMS** | Database instances, certificates and keys for follow-up. An inventory entry alone cannot tell you to replace a key. |
 
-**Read the coverage notes first.** By default the pilot samples up to 120 eligible CloudTrail files over seven days in one account. Shared roles can obscure the application. A clean sample cannot establish that every transfer was recorded or that the whole business is protected.
+</details>
+
+**Scope matters.** By default, the pilot samples up to 120 eligible CloudTrail log files over seven days in one AWS account. Shared roles can obscure the sender. This review cannot verify every transfer, detect a break-in or certify the whole business.
 
 ## Why a perfect score can miss a record
 
@@ -75,7 +88,7 @@ Both percentages are correct. Only the comparison with the file in S3 reveals th
 
 ## Open-source documentation
 
-**Version 0.4.2.** The code in this repository reviews local evidence. The AWS pilot commands above use the separate 1.3.0 download.
+**Version 0.4.2.** The code in this repository reviews local evidence. The AWS pilot commands above use the separate 1.4.2 download.
 
 [Business walkthrough](docs/PILOT.md) · [Method](docs/METHOD.md) · [AWS validation](docs/AWS_VALIDATION.md) · [Logging costs](docs/COSTS.md) · [Example results](samples/results.csv)
 

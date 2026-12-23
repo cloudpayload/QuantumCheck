@@ -1,38 +1,51 @@
-# Did last night’s payroll backup use post-quantum protection?
+# QuantumCheck 1.4.2 pilot guide
 
-Pick one backup that matters to your business. Write down when it ran and which Amazon S3 bucket received it. You’ll use those details to check whether the report covers the right transfer.
+Pick one recent backup that matters to your business. Note when it ran, where it went and what your provider told you about it. Those details help you check that you’re looking at the right transfer.
 
-[View a fictional report](https://cloudpayload.github.io/QuantumCheck/report.html) · [Join the QuantumCheck Pilot](https://quantumcheck-pilot.ss2usa.chatgpt.site/)
-
-The AWS pilot uses a separate **QuantumCheck 1.3.0** download. Verify your email to get the file. Your code may take a little time to arrive.
+[Open the fictional business report](https://cloudpayload.github.io/QuantumCheck/report.html) · [Join the QuantumCheck Pilot](https://quantumcheck.regulateaiml.com)
 
 ## Try it offline
 
-Save `QuantumCheck.pyz` in a private folder. Open a terminal in that folder and use Python 3.11 or newer.
+To download the pilot, enter your email and use the code in the same browser. Save `QuantumCheck.pyz` in a private folder. The pilot is a separate download from the [open-source review](../README.md#open-source-documentation). Run the commands below in that folder with Python 3.11 or newer.
 
 ```sh
-python3 QuantumCheck.pyz aws --demo
+python3 QuantumCheck.pyz business --demo
 ```
 
-Open the private HTML report and find `payroll-backup`. Both fictional transfers were encrypted. Only one used hybrid post-quantum key exchange. Before upgrading, check whether the backup software or its settings changed between runs.
+This example uses fictional data and makes no AWS calls. Open the HTML report. The provider says it enabled post-quantum protection for **Payroll Backup**. Both sampled requests were encrypted, but only one used that extra protection. The sample alone can’t tell you which method the job uses today.
 
 ## Check one AWS account
 
-Get permission to read application settings and audit logs. Sign in locally to the intended AWS account. This command makes read-only requests. AWS may charge for requests, data retrieval and key use.
+Get permission to review the account, then sign in to AWS locally. The review reads settings and samples existing logs. It makes no changes to your AWS resources. AWS may charge for requests, retrieval and key use.
 
 ```sh
-python3 QuantumCheck.pyz aws
+python3 QuantumCheck.pyz business
 ```
 
-Choose the correct profile if prompted. In the private report, start with **Which applications need attention?** Compare the bucket and time with your notes, then check the coverage notices.
+1. Choose the intended account if prompted. To specify a profile, add `--profile NAME`.
+2. Answer the optional questions about your services. Identify sensitive files, how long they must stay private and what the provider confirmed. Link a service to a listed application only if you recognize the match.
+3. Open the private HTML report. Start with the priorities on page one. Select **Read or select the message** to review it, then **Copy message** to paste it into your own email. QuantumCheck sends nothing.
+4. Open **Details for your IT provider** to see the action plan, the application and cryptographic inventory and the records behind each finding.
 
-By default, QuantumCheck samples up to 120 CloudTrail files from seven days. It uses AWS roles and session details to match S3 transfers to likely Lambda functions or EC2 servers. Shared roles can leave the sender uncertain.
+> **A useful follow-up for the payroll example**
+>
+> Which payroll job did you check, and when? Could you explain why the two requests used different protection, then test the same job with dummy data and show us the result?
 
-The report also checks selected load balancer, CloudFront and API Gateway settings. A setting alone can’t tell you what your backup used. If the sample misses your backup, its protection remains unknown.
+## Export the inventory
+
+The report already includes the inventory. To save a separate spreadsheet as well, choose a new filename.
+
+```sh
+python3 QuantumCheck.pyz business --inventory-csv inventory.csv
+```
+
+Use the application reference to find related transfer records in the same review. Entries can include services you listed and workloads detected in AWS. The total is not a count of distinct installed programs.
+
+For more detail, add `--storage-details` to read selected S3 bucket encryption defaults or `--key-details` to read selected AWS KMS key metadata. These options may require extra permissions and incur charges. A bucket default alone cannot establish which key protected a particular file.
 
 ## Give the job a familiar name
 
-If your provider confirms a dedicated role, save this example as `my-apps.csv` and replace the fictional role and bucket. Keep the file private.
+For an AWS-only review, use `python3 QuantumCheck.pyz aws`. If your provider confirms a dedicated role for a job, save this example as `my-apps.csv` and replace the fictional role and bucket. Keep the file private.
 
 ```csv
 application,owner,priority,principal,bucket
@@ -43,10 +56,10 @@ Payroll backup,IT provider,high,arn:aws:iam::000000000000:role/BackupAgent,examp
 python3 QuantumCheck.pyz aws --app-map my-apps.csv
 ```
 
-## Ask your provider
+## Check the limits before sharing
 
-> Can you match last night’s payroll backup to its S3 records, show which connections used hybrid protection and tell me what you’d change and retest?
+By default, QuantumCheck samples up to 120 eligible CloudTrail log files from seven days in one account. Missing records, permissions and shared roles can leave a transfer unverified. A setting that supports post-quantum protection doesn’t prove a particular connection used it. For a list of expected uploads, use the [separate schedule review](PILOT.md).
 
-Reports stay on your computer. Review the masked `-Share.html` copy before sharing. Dates, regions and findings may still identify your business.
+Keep the private report, application map and CSV internal. Review the masked `-Share.html` copy before sharing. It retains dates, regions, business categories and findings. No credentials or logs belong on the pilot signup page or in public issues.
 
-[QuantumCheck home](https://cloudpayload.github.io/QuantumCheck/) · [Open-source project](../README.md)
+[QuantumCheck home](https://cloudpayload.github.io/QuantumCheck/) · [Open-source project](../README.md) · [Share feedback using fictional examples](https://github.com/cloudpayload/QuantumCheck/issues/new?template=pilot-feedback.md)
