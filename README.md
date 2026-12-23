@@ -6,6 +6,8 @@
 
 QuantumCheck checks Amazon S3 transfer records for added protection against future quantum computers. See which apps used it consistently, where protection varied and what to ask your IT provider first.
 
+![Community 1.0.1 demo with fictional data. Only one of two payroll backup requests used post-quantum protection.](docs/QuantumCheck-Community-1.0.1.gif)
+
 [![Download Community 1.0.1 ZIP](docs/download-community.svg)](https://github.com/cloudpayload/QuantumCheck/releases/download/v1.0.1/QuantumCheck-Community-1.0.1.zip)
 
 **Free and open source · No email required · Runs on your computer**
@@ -79,6 +81,8 @@ Community shows all its results without registration. If you need a plan for you
 | Are any scheduled uploads missing from the records? | **Community** compares your own schedule with the evidence you supply. [Try the schedule check](docs/PILOT.md). |
 | Which updates should we test, and can visitors reach our site without encryption? | **Advanced Pilot** recommends checks for software and supported AWS website settings. |
 | What should we send our IT provider? | **Advanced Pilot** compares provider answers with AWS evidence, drafts one message and exports an application and cryptographic inventory. |
+
+![Advanced Pilot 1.4.2 demo with fictional data. An owner spots a mismatch in the records and copies a message for IT. Nothing is sent automatically.](docs/QuantumCheck-Advanced-Pilot-1.4.2.gif)
 
 [![Join the Advanced Pilot](docs/join-quantumcheck-pilot.svg)](https://quantumcheck.regulateaiml.com)
 
