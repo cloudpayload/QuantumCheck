@@ -6,11 +6,26 @@ Pick one recent backup that matters to your business. Note when it ran, where it
 
 ## Try it offline
 
-To download the pilot, enter your email and use the code in the same browser. Save `QuantumCheck.pyz` in a private folder. The pilot is a separate download from the [open-source review](../README.md#open-source-documentation). Run the commands below in that folder with Python 3.11 or newer.
+The pilot is a separate download from the [open-source review](../README.md#open-source-documentation). No Python installation is needed.
+
+1. On the [Pilot page](https://quantumcheck.regulateaiml.com), request a code by email. Enter the six-digit code in the same browser.
+2. Choose your operating system, review and accept the evaluation terms, then download the app to a private folder. Keep the page open for activation.
+3. Open a terminal or PowerShell in that folder and run the commands for your computer.
+
+**Mac or Linux** · Terminal
 
 ```sh
-python3 QuantumCheck.pyz business --demo
+chmod +x ./QuantumCheck
+./QuantumCheck business --demo
 ```
+
+**Windows** · PowerShell
+
+```powershell
+.\QuantumCheck.exe business --demo
+```
+
+At the first activation prompt, select **Copy activation code** on the download page. Paste this private code into the prompt and press Enter. It stays hidden as you paste. The six-digit email code is only for the website.
 
 This example uses fictional data and makes no AWS calls. Open the HTML report. The provider says it enabled post-quantum protection for **Payroll Backup**. Both sampled requests were encrypted, but only one used that extra protection. The sample alone can’t tell you which method the job uses today.
 
@@ -18,9 +33,8 @@ This example uses fictional data and makes no AWS calls. Open the HTML report. T
 
 Get permission to review the account, then sign in to AWS locally. The review reads settings and samples existing logs. It makes no changes to your AWS resources. AWS may charge for requests, retrieval and key use.
 
-```sh
-python3 QuantumCheck.pyz business
-```
+- **Mac or Linux** `./QuantumCheck business`
+- **Windows PowerShell** `.\QuantumCheck.exe business`
 
 1. Choose the intended account if prompted. To specify a profile, add `--profile NAME`.
 2. Answer the optional questions about your services. Identify sensitive files, how long they must stay private and what the provider confirmed. Link a service to a listed application only if you recognize the match.
@@ -35,9 +49,8 @@ python3 QuantumCheck.pyz business
 
 The report already includes the inventory. To save a separate spreadsheet as well, choose a new filename.
 
-```sh
-python3 QuantumCheck.pyz business --inventory-csv inventory.csv
-```
+- **Mac or Linux** `./QuantumCheck business --inventory-csv inventory.csv`
+- **Windows PowerShell** `.\QuantumCheck.exe business --inventory-csv inventory.csv`
 
 Use the application reference to find related transfer records in the same review. Entries can include services you listed and workloads detected in AWS. The total is not a count of distinct installed programs.
 
@@ -45,16 +58,15 @@ For more detail, add `--storage-details` to read selected S3 bucket encryption d
 
 ## Give the job a familiar name
 
-For an AWS-only review, use `python3 QuantumCheck.pyz aws`. If your provider confirms a dedicated role for a job, save this example as `my-apps.csv` and replace the fictional role and bucket. Keep the file private.
+For an AWS-only review, use `./QuantumCheck aws` on Mac or Linux, or `.\QuantumCheck.exe aws` in Windows PowerShell. If your provider confirms a dedicated role for a job, save this example as `my-apps.csv` and replace the fictional role and bucket. Keep the file private.
 
 ```csv
 application,owner,priority,principal,bucket
 Payroll backup,IT provider,high,arn:aws:iam::000000000000:role/BackupAgent,example-nightly-backups
 ```
 
-```sh
-python3 QuantumCheck.pyz aws --app-map my-apps.csv
-```
+- **Mac or Linux** `./QuantumCheck aws --app-map my-apps.csv`
+- **Windows PowerShell** `.\QuantumCheck.exe aws --app-map my-apps.csv`
 
 ## Check the limits before sharing
 
