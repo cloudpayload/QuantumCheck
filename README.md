@@ -82,11 +82,11 @@ Community shows all its results without registration. If you need a plan for you
 | Which updates should we test, and can visitors reach our site without encryption? | **Advanced Pilot** recommends checks for software and supported AWS website settings. |
 | What should we send our IT provider? | **Advanced Pilot** compares provider answers with AWS evidence, drafts one message and exports an application and cryptographic inventory. |
 
-![Advanced Pilot 1.4.2 demo with fictional data. An owner spots a mismatch in the records and copies a message for IT. Nothing is sent automatically.](docs/QuantumCheck-Advanced-Pilot-1.4.2.gif)
+[![Advanced Pilot demo with fictional payroll data, a message for IT and a preview of future commercial features. Click to start your free 30-day evaluation.](docs/QuantumCheck-Advanced-Pilot-Pitch.gif)](https://quantumcheck.regulateaiml.com)
 
 [![Join the Advanced Pilot](docs/join-quantumcheck-pilot.svg)](https://quantumcheck.regulateaiml.com)
 
-The Pilot is a separate download with email verification. Keep it in a separate folder because both editions use `QuantumCheck.pyz`.
+**Try the Advanced Pilot free for 30 days.** Verify your email to download it for Mac, Windows or Linux. Your trial starts with your first download. No credit card required.
 
 [Preview the Pilot’s fictional business report](https://cloudpayload.github.io/QuantumCheck/report.html) · [Read the Pilot guide](docs/AWS-PILOT.md)
 
