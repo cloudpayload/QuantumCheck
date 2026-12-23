@@ -61,7 +61,7 @@ class AppMapTests(unittest.TestCase):
 
     def test_unsafe_or_ambiguous_labels_are_never_echoed(self):
         for value in ("", " ", " =1+1", " +Team", "-Payroll", "@private", "\tPayroll", "＝Formula",
-                      "Payroll\nteam", "Payroll\r", "Payroll\x00", "Payroll\u202eTeam", "Payroll\u200bTeam",
+                      "Payroll\nteam", "Payroll\r", "Payroll\u202eTeam", "Payroll\u200bTeam",
                       "person@example.org", "Account " + ACCOUNT, "account 0000-0000-0000",
                       "AKIA" + "X" * 16, "ASIA" + "X" * 16, "x" * 40, "private key", USER, "<admin>"):
             for column in (0, 1):
@@ -73,6 +73,20 @@ class AppMapTests(unittest.TestCase):
                     self.assertNotIn(ACCOUNT, str(failure.exception))
                     if value.strip():
                         self.assertNotIn(value, str(failure.exception))
+
+    def test_nul_in_application_or_owner_is_rejected_without_echoing(self):
+        # Python 3.10's CSV writer rejects NUL before the reader can inspect it.
+        # Write the malformed input directly so every version tests the loader.
+        for column in (0, 1):
+            with self.subTest(column=column):
+                row = list(BACKUP)
+                row[column] = "Payroll\x00"
+                raw = ",".join(HEADER) + "\r\n" + ",".join(row) + "\r\n"
+                self.file.write_bytes(raw.encode("utf-8-sig"))
+                with self.assertRaises(InputError) as failure:
+                    load_app_map(self.file, ACCOUNT)
+                self.assertNotIn("Payroll", str(failure.exception))
+                self.assertNotIn(ACCOUNT, str(failure.exception))
 
     def test_header_row_count_size_encoding_and_file_type(self):
         with self.assertRaises(InputError):
