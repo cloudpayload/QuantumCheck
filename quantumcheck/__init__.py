@@ -1,5 +1,5 @@
-"""QuantumCheck: evidence review for hybrid post-quantum TLS on scheduled Amazon S3 uploads."""
+"""QuantumCheck Community. Read-only AWS sampling and local S3 evidence review."""
 from .engine import CLAIMS, LEVELS, LIMITS, REASONS, review
 
-__version__ = "0.4.2"
+__version__ = "1.0.1"
 __all__ = ["CLAIMS", "LEVELS", "LIMITS", "REASONS", "review", "__version__"]

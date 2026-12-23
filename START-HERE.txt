@@ -1,0 +1,62 @@
+QuantumCheck Community 1.0
+How was your last backup protected?
+
+Business owners
+Open Owner-Check.html in a browser. Five questions give you a next step
+and a question you can send to IT. No installation, email or AWS account.
+Open Sample-Report.html to see a fictional example of the AWS review.
+
+Run the AWS review
+Unzip this Community folder. Use Python 3.11 or newer.
+On Mac, open Terminal, type cd and a space, drag this folder into Terminal
+and press Return. On Windows use Open in Terminal and replace python3 with py.
+
+Sign in through your usual AWS profile for an account you may review.
+From this folder run one command.
+
+    python3 QuantumCheck.pyz aws
+
+The equivalent module command in this folder is
+
+    python3 -m quantumcheck aws
+
+Both use the included AWS libraries. No package installation is needed.
+You may be asked which profile to use. The review reads selected AWS settings
+and existing CloudTrail files. It does not change AWS resources or upload
+your report. AWS charges may apply. Review docs/COMMUNITY.md for scope,
+read permissions, report privacy and trusted sign-in setup.
+
+The terminal shows the first action and prints the path to a private HTML
+report. Open that file to see all findings and adjust how long your records
+need to stay private. Keep it internal. Use --redact for a masked run.
+
+No AWS sign-in yet? Try the example offline.
+
+    python3 QuantumCheck.pyz aws --demo
+
+To check the profile alone use
+
+    python3 QuantumCheck.pyz aws --login-only
+
+To check one region use, for example, Ohio
+
+    python3 QuantumCheck.pyz aws --region us-east-2
+
+Did every expected upload get recorded?
+Use the separate schedule check. This offline example has ten planned
+uploads and eight matching records. Read docs/PILOT.md for your own evidence.
+
+    python3 QuantumCheck.pyz schedule --demo
+
+The AWS sample cannot establish that every backup was logged, that a file
+can be restored or that the whole business is protected. This is not a
+breach investigation. Missing evidence calls for a check with your provider.
+
+Community displays all findings without registration. Want to know which
+upgrades to test, whether your AWS website allows unencrypted visits
+or what to ask IT? Join the optional Advanced Pilot for free with email
+verification. It checks supported AWS settings and drafts a message for IT.
+https://quantumcheck.regulateaiml.com
+
+Keep the Advanced Pilot in a separate folder. Its launcher has the same
+filename. Use python3 QuantumCheck.pyz --version to confirm 1.0.1 here.

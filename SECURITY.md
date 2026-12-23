@@ -10,8 +10,14 @@ A result that reports SUPPORTED on evidence that is incomplete, repeated or inco
 
 Never attach real log files, bundles, receipts, plans or customer reports to an issue or pull request. They hold account IDs, bucket and object names, principals, request IDs and upload IDs. Reproduce the problem with fictional data, for example by editing the output of `quantumcheck example M01`.
 
-## What this tool does not do
+## Network access
 
-The package makes no network calls, stores no credentials and changes nothing in AWS. It reads local files and writes local files.
+Only run a live review against an account you are authorized to review. The Community command `aws` makes read-only AWS calls and processes a sample of existing CloudTrail deliveries in memory. Your AWS configuration and local CLI must be trusted. Sign-in can use local helpers or refresh AWS credentials. Read the [permissions and privacy notes](docs/COMMUNITY.md). Reports can include resource names, application labels, account suffix, timestamps and regions. Keep them local and check masked output before sharing.
 
-The optional reference client in `examples/level3_upload.py` is the one exception. It uploads a file you name to a bucket you name, through boto3 and your own AWS credentials. Nothing else in this repository calls it.
+The demo, schedule and evidence review commands work offline. Community does not send results to the Advanced Pilot or email anyone. The optional pilot link opens the public site only when selected.
+
+The separate reference uploader in `examples/level3_upload.py` performs real uploads if you run it yourself. The Community review never runs that example.
+
+## Package integrity
+
+Use a trusted download. A checksum shipped with the download can detect accidental changes but does not authenticate the publisher. The portable application checks its bundled AWS libraries before loading them. Build instructions and pinned dependencies are in [the build script](tools/build_community.py) and [SDK versions](tools/sdk-versions.txt).

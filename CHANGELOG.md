@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.0.1
+
+- Show how many applications used extra protection on every sampled request, separately from the number of individual requests that used it.
+- Link failed upload completion attempts to the sender when the evidence supports it. Keep unconfirmed senders separate and mask names in shared reports.
+- Explain what the optional Advanced Pilot adds after showing all Community application results. The invitation reflects the findings. No sign-up is required for Community.
+
+## 1.0.0
+
+- Introduce QuantumCheck Community with a read-only AWS transfer review, an offline demo and a five-question owner self-check.
+- Show all detected application entries. Separate mixed, standard, uncertain and unmatched results, uploads, downloads and current logging settings. Include a local HTML report with optional masking and a JSON output mode.
+- Verify one AWS session, support account pinning, limit collection to selected AWS operations and surface incomplete coverage.
+- Keep the original evidence checks and all 28 fixtures. Add a plain-language schedule command and an optional link to the separate Advanced Pilot.
+- Add portable packaging with bundled Python AWS libraries for Python 3.11+.
+
 ## 0.4.2
 
 - Publish the [first live AWS pilot](docs/VALIDATION_RECORD.md) and its [one-page report](samples/AWS_Pilot.pdf). The project maintainer ran 0.4.1 in a sandbox. Both scheduled uploads matched, all 35 recorded requests used hybrid TLS, and six log files and four digests passed integrity checks. Level 2 remains on hold.

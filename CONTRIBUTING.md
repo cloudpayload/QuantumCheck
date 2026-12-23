@@ -6,14 +6,14 @@ Use the [field report](.github/ISSUE_TEMPLATE/field-report.md) for aggregate, au
 
 ## Working on the code
 
-The package has no dependencies. Tests run with the standard library.
+The offline commands use the standard library. The live AWS check uses the optional AWS SDK. Run the suite with and without it.
 
 ```sh
 python3 -B -m unittest discover -s tests -t . -v
 python3 -B -m quantumcheck cases | diff - samples/results.csv
 ```
 
-The level 3 example test needs boto3 and is skipped without it.
+Some SDK-specific tests skip when boto3 is absent. Test fixtures use synthetic data. Never commit a real assessment.
 
 ## Rules for changes
 

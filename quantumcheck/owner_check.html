@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Z5IDjMpT6adRT2FN4gU/d4I3hkN+c6BEGBbAO8/g3qY='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>QuantumCheck Community 1.0 | Owner self-check</title>
+<style>
+:root{--teal:#09343a;--green:#006b58;--line:#ccdad4;--muted:#486361;--cream:#f8f8f1;--mint:#adebd2;--gold:#ffd391}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--teal);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+[hidden]{display:none!important}
+h1,h2,p{margin:0}
+header,main,footer{width:min(1080px,92%);margin:auto}
+header,.logo,.row,.nav,.cta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row,.nav,.cta{justify-content:space-between}
+header{padding:23px 0;border-bottom:1px solid var(--line)}
+.logo{font-weight:750;letter-spacing:-1px;font-size:24px;gap:7px}
+.logo b{color:var(--green)}
+.eyebrow{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.45px;color:var(--green)}
+main{margin-block:clamp(24px,4vw,56px)}
+#quiz{display:grid;grid-template-columns:42% 58%;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:white;box-shadow:0 14px 50px -38px #082f37a6}
+.intro{background:linear-gradient(145deg,#0b4847,var(--teal) 70%);padding:clamp(26px,4vw,48px);color:white;display:flex;flex-direction:column;align-items:flex-start}
+.intro .eyebrow{color:var(--mint)}
+h1,#headline{font:normal clamp(38px,4.45vw,57px)/1.06 Georgia,serif;letter-spacing:-1.8px;text-wrap:balance}
+h1{margin:27px 0 19px}
+h1 em{color:var(--mint)}
+.intro p{font-size:18px;line-height:1.55;color:#e2f4eb;max-width:37ch}
+.intro svg{width:100%;max-width:330px;margin:auto;padding:26px 0}
+.intro .note{font-size:14px;color:#ccded9}
+.steps{padding:clamp(26px,4vw,48px);display:flex;flex-direction:column}
+.progress{display:flex;gap:6px;width:135px}
+.progress span{height:5px;flex:1;border-radius:5px;background:#d7e5df}
+.progress .done{background:var(--green)}
+#prompt{margin:26px 0 10px;font-size:clamp(24px,2.5vw,30px);line-height:1.2;letter-spacing:-.8px;text-wrap:balance}
+#hint,.sub,footer{color:var(--muted)}
+#answers{display:grid;gap:9px;margin:22px 0 26px}
+label{border:1px solid var(--line);border-radius:12px;padding:13px 16px;display:flex;gap:12px;align-items:center;cursor:pointer;font-weight:550;line-height:1.38;min-height:51px}
+label:hover{background:#f2faf6;border-color:#277f6c}
+label:has(input:checked){border-color:var(--green);background:#e3f6ec;box-shadow:inset 0 0 0 1px var(--green)}
+input{flex:none;accent-color:var(--green);width:19px;height:19px;margin:0}
+label:focus-within,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ce8312;outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+.nav{margin-top:auto}
+button,a{font:inherit;color:var(--green);font-weight:700;cursor:pointer;border:0;text-decoration:underline;text-underline-offset:4px;background:none;padding:10px 0}
+.primary{font-size:16px;background:var(--green);border-radius:10px;color:white;padding:12px 21px;display:inline-flex;gap:16px;align-items:center;justify-content:center;text-decoration:none}
+.primary:hover{background:#005345}
+.primary:disabled{cursor:default;background:#dde8e4;color:#536461}
+button:disabled:not(.primary){visibility:hidden}
+footer{padding:18px 0 28px;font-size:14px;border-top:1px solid var(--line)}
+#result{max-width:890px;margin:auto}
+#headline{margin:10px 0 15px;font-size:clamp(36px,4.2vw,51px)}
+#reason{font-size:19px;max-width:74ch}
+#impact{font-size:16px;margin:14px 0 22px}
+.message{background:var(--teal);color:white;border-radius:18px;padding:24px 28px}
+h2{font-size:21px;letter-spacing:-.5px;line-height:1.3}
+.message .primary{background:var(--gold);color:var(--teal);font-size:15px}
+.message .primary:hover{background:#ffe4b9}
+#question{user-select:all;font-size:18px;margin:12px 0;max-width:76ch;line-height:1.55}
+#copy-status{color:#c7e5db;font-size:14px}
+details{padding:16px 0;border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;color:var(--green)}
+dl{margin:10px 0 0}
+dl div{display:grid;grid-template-columns:32% 1fr;padding:7px 0}
+dt{font-weight:650}
+dd{margin:0}
+.next{padding:22px 0 0}
+.next p,.cta p{margin:7px 0 0}
+code{display:inline-block;max-width:100%;overflow-wrap:anywhere;background:#e1eee8;border:1px solid var(--line);padding:8px 12px;border-radius:7px;margin:12px 0 2px;font:15px/1.5 ui-monospace,monospace}
+.next .sub{font-size:14px}
+.cta{background:white;border:1px solid var(--line);padding:22px 24px;border-radius:16px;gap:20px;margin-top:24px}
+.cta div{flex:1 1 320px}
+.cta p{font-size:15px}
+.tools{margin-top:14px}
+@media(max-width:800px){
+ header,main,footer{max-width:620px}
+ #quiz{grid-template-columns:1fr;border-radius:18px}
+ .intro{padding:24px}
+ #quiz.started .intro{display:none}
+ h1{font-size:clamp(31px,6vw,39px);margin:10px 0 12px;letter-spacing:-1px}
+ .intro p{font-size:16px;max-width:none}
+ .intro svg{display:none}
+ .intro .note{margin-top:10px}
+ .steps{padding:24px}
+ #prompt{margin-top:17px}
+ #answers{margin:16px 0 20px}
+}
+@media(max-width:520px){
+ header{padding:14px 0;gap:6px}
+ .logo{font-size:21px}.logo svg{width:27px}
+ header .eyebrow{font-size:10px;letter-spacing:1px}
+ .intro,.steps,.message,.cta{padding:18px}
+ .progress{width:90px;gap:4px}
+ .eyebrow{letter-spacing:1px}
+ label{padding:12px;gap:10px}
+ dl div{grid-template-columns:1fr;gap:3px}
+ #reason,#question{font-size:17px}
+ .cta .primary{width:100%}
+}
+@media print{
+ body{background:#fff;font-size:11pt}
+ header,main,footer{width:100%;margin:0;padding:8px 0}
+ .nav,.cta,.tools,button,.intro svg,#copy-status{display:none!important}
+ #quiz{display:block;box-shadow:none}
+ .intro,.steps,.message{padding:10px}
+ .intro,.intro p,.intro .note,h1 em,.message{background:#fff;color:#09343a}
+ .message{border:1px solid var(--line);break-inside:avoid}
+ h1,#headline{font-size:24pt}
+ #reason,#impact,#question{font-size:12pt;margin:8px 0}
+ .next,details,.message{break-inside:avoid}
+ .next,details{padding-block:10px}
+ dl div{padding:3px 0}
+ dt,dd,.next .sub,footer{font-size:10pt}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 40 40" fill="none" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><path d="M35 18.7A16.3 16.3 0 1 1 18.7 2.4a16 16 0 0 1 10.9 4.25" stroke="#09343a"/><path d="m12 18.5 5.4 5.4L35 6.3M27.3 27.3l9.9 9.9" stroke="#006b58"/></svg><span>Quantum<b>Check</b></span></div>
+  <span class="eyebrow">Community 1.0</span>
+</header>
+<main>
+<noscript>This offline questionnaire needs JavaScript in your browser. No sign-in is required. You can also ask IT to confirm which file transfer they reviewed, when it ran and how it was protected.</noscript>
+<section id="quiz" hidden>
+  <div class="intro">
+    <div class="eyebrow">Owner self-check</div>
+    <h1>One file transfer.<br><em>What should I ask IT?</em></h1>
+    <p>Choose a recent transfer. Five quick questions will help you ask how it was protected against future quantum computers.</p>
+    <svg aria-hidden="true" viewBox="0 0 310 110" fill="none" stroke="#a6e4cc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 80h300M5 32h300" stroke-opacity=".17" stroke-dasharray="2 8"/>
+      <path d="M66 56h45m88 0h40m-7-6 7 6-7 6" stroke-dasharray="5 5"/>
+      <g transform="translate(11 27)"><path d="M0 0h30l14 14v44H0Z" fill="#18504f"/><path d="M30 0v14h14M11 26h22M11 36h22M11 46h13"/></g>
+      <circle cx="155" cy="56" r="37" fill="#194d4c" stroke-opacity=".5"/>
+      <g stroke="#ffd391" stroke-width="2.8"><path d="M143 52V44a12 12 0 1 1 24 0v8"/><rect x="137" y="52" width="36" height="26" rx="5"/><path d="M155 62v6"/></g>
+      <path d="M254 37c0-14 47-14 47 0v38c0 14-47 14-47 0Z" fill="#18504f"/><path d="M254 37c0 14 47 14 47 0m-47 19c0 14 47 14 47 0"/>
+    </svg>
+    <p class="note">Your answers stay on this page. No sign-in, file upload or AWS connection.</p>
+  </div>
+  <div class="steps">
+    <div class="row"><div id="count" class="eyebrow"></div><div class="progress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div></div>
+    <h2 id="prompt" tabindex="-1" aria-describedby="count hint"></h2>
+    <p id="hint" class="sub"></p>
+    <div id="answers" role="radiogroup" aria-labelledby="prompt" aria-describedby="hint"></div>
+    <div class="nav"><button type="button" id="back">Back</button><button type="button" class="primary" id="next" disabled>Continue</button></div>
+  </div>
+</section>
+<section id="result" aria-labelledby="headline" hidden>
+  <div class="eyebrow">Your next step · Based on your answers</div>
+  <h1 id="headline" tabindex="-1"></h1>
+  <p id="reason"></p>
+  <p id="impact" class="sub"></p>
+  <section class="message" aria-labelledby="ask">
+    <div class="row"><h2 id="ask">Ask your IT provider</h2><button type="button" class="primary" id="copy">Copy question</button></div>
+    <p id="question"></p>
+    <div id="copy-status" role="status"></div>
+  </section>
+  <details id="review"><summary>Review your five answers</summary><dl id="summary"></dl></details>
+  <section class="next" aria-labelledby="next-title">
+    <h2 id="next-title"></h2>
+    <p id="advice"></p>
+    <div id="aws">
+      <code>python3 QuantumCheck.pyz aws</code>
+      <p class="sub">Use the Community download and an authorized AWS sign-in. The review reads a sample. AWS charges may apply.</p>
+    </div>
+  </section>
+  <aside class="cta" aria-label="Optional follow-up">
+    <div>
+      <div class="eyebrow">Optional · Advanced Pilot 1.4.2</div>
+      <p id="benefit"></p>
+      <p class="sub">Free with email verification. Your answers stay here.</p>
+    </div>
+    <a class="primary" href="https://quantumcheck.regulateaiml.com" rel="noreferrer noopener" target="_blank">Join the Advanced Pilot <span aria-hidden="true">↗︎</span></a>
+  </aside>
+  <div class="row tools"><button type="button" id="edit">Edit answers</button><button type="button" id="print">Print summary</button><button type="button" id="reset">Start over</button></div>
+</section>
+</main>
+<footer>This questionnaire uses only your answers. It cannot verify a transfer, check an AWS account or detect a break-in.</footer>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const steps = [
+  ['Transfer','Which files are you thinking about?', 'Pick one group. You won’t need any names, numbers or files.',
+    {pay:'Payroll or employee files',customer:'Customer records',legal:'Tax or legal documents',backup:'Business backups',other:'Other sensitive files'}],
+  ['Privacy period','How long should these files stay private?', 'For how many years could someone be harmed if the information became public?',
+    {short:'Less than a year',medium:'1 to 5 years',long:'More than 5 years, up to 10',extended:'More than 10 years',unknown:'I’m not sure'}],
+  ['Destination','Where were the files sent?', 'Choose the destination of this transfer. A service you pay for might use a different company to store the files.',
+    {s3:'Amazon S3 in an AWS account we manage',provider:'A service run by another company',internal:'Our own server or another destination',unknown:'I’m not sure'}],
+  ['Evidence','What can you see for that transfer?', 'A “complete” message tells you a job finished. Look for a record that also describes the protection used.',
+    {record:'A record showing how the transfer was protected',complete:'Only a confirmation that the job finished',statement:'A general statement from the provider',none:'No transfer records are available',unknown:'I’m not sure what records we have'}],
+  ['Extra protection','What do you know about post-quantum protection?', 'This adds protection against future quantum computers. Seeing “encrypted” alone doesn’t answer this question.',
+    {added:'The extra protection was used',standard:'Only the usual encryption was used',mixed:'The results varied across connections',unclear:'I don’t know or it wasn’t mentioned'}]
+];
+let position = 0;
+const answers = [];
+function showStep(focus) {
+  byId('result').hidden = true;
+  byId('quiz').hidden = false;
+  byId('quiz').classList.toggle('started', position > 0);
+  const [,title,hint,choices] = steps[position];
+  byId('prompt').textContent = position === 4 && answers[3] === 'record'
+    ? 'What did the record say about post-quantum protection?' : title;
+  byId('hint').textContent = hint;
+  byId('count').textContent = 'Question ' + (position + 1) + ' of ' + steps.length;
+  document.querySelectorAll('.progress span').forEach((bar,i) => bar.classList.toggle('done', i <= position));
+  const box = byId('answers');
+  box.replaceChildren();
+  byId('next').textContent = position === steps.length - 1 ? 'See my next step' : 'Continue';
+  byId('next').disabled = !answers[position];
+  byId('back').disabled = position === 0;
+  for (const [key,text] of Object.entries(choices)) {
+    const label = document.createElement('label');
+    const radio = document.createElement('input');
+    radio.type = 'radio';
+    radio.name = 'answer';
+    radio.value = key;
+    radio.autocomplete = 'off';
+    radio.checked = key === answers[position];
+    radio.addEventListener('change', () => {
+      if (answers[position] !== key) answers.length = position;
+      answers[position] = key;
+      byId('next').disabled = false;
+    });
+    label.append(radio, document.createTextNode(text));
+    box.append(label);
+  }
+  if (focus) byId('prompt').focus();
+}
+function guidance() {
+  const [kind,period,place,evidence,protection] = answers;
+  const file = {pay:'payroll or employee files',customer:'customer records',legal:'tax or legal documents',
+    backup:'business backups',other:'sensitive files'}[kind];
+
+  const job = 'the recent transfer of our ' + file;
+  const record = evidence === 'record';
+  const noLog = evidence === 'none';
+  const s3 = place === 's3';
+
+  let title,reason,question;
+  if (noLog) {
+    title = 'Plan a test you can verify.';
+    reason = 'You said no transfer record is available. The protection used for that run remains unclear. A new test can show how the job works today.';
+    question = 'Could you check whether a record exists for ' + job + '? If none exists, what would it cost to record a test with dummy files and show whether it uses post-quantum protection?';
+  } else if (!record) {
+    title = 'Ask for one matching record.';
+    reason = {complete:'A completion notice doesn’t show how the connection was protected.',
+      statement:'Even if your provider offers extra protection, individual transfers may use different methods.',
+      unknown:'The first step is to match a record to the job, date and destination you care about.'}[evidence];
+    question = 'Could you confirm the date and destination of ' + job + ' and show me a record of whether it used post-quantum protection?';
+  } else if (protection === 'standard') {
+    title = 'Review this transfer with IT.';
+    reason = 'You reported that the transfer used ordinary encryption without the added post-quantum protection. This alone does not indicate that anyone read the files.';
+    question = 'Could you check which application handled ' + job + ', whether it can add post-quantum protection and how to test that with dummy files?';
+  } else if (protection === 'mixed') {
+    title = 'Find out why protection varied.';
+    reason = 'You reported different results across connections. Check which ones carried the files and what protection the next run uses.';
+    question = 'Could you explain why protection varied during ' + job + ' and repeat the same job with dummy files to check each connection?';
+  } else if (protection === 'added') {
+    title = 'Keep the evidence for this run.';
+    reason = 'You said the record showed post-quantum protection. Keep the date, job and destination together. A single record can’t confirm other transfers.';
+    question = 'Could you confirm that the record covers all of ' + job + ' and tell me when you’ll check it again?';
+  } else {
+    title = 'Ask IT to interpret the record.';
+    reason = 'You have a record, but the added protection remains unclear. The word “encrypted” doesn’t tell you which method the connection used.';
+    question = 'Could you show me where the record for ' + job + ' identifies post-quantum protection, or tell me what evidence is missing?';
+  }
+  if (!record && (protection === 'mixed' || protection === 'standard')) {
+    reason += protection === 'mixed' ? ' Mention the varying results when you ask IT to investigate.' : ' Ask IT to check the reported lack of extra protection.';
+  } else if (!record && protection === 'added') {
+    reason += ' Ask for evidence specific to this run before relying on the reported protection.';
+  }
+  const impact = {
+    short:'For information that stays private for less than a year, check whether any longer-lived files should take priority.',
+    medium:'These files may stay sensitive for several years. Confirm the protection when you next review the service.',
+    long:'With more than five years of privacy to protect, include these files in your next security review.',
+    extended:'These files need over a decade of privacy. Prioritize them because a later upgrade cannot change a copy of traffic saved today.',
+    unknown:'Ask the person responsible for these files how long disclosure could cause harm. Use that answer to decide how soon to act.'
+  }[period];
+  const next = s3 ? 'Check the AWS records with Community' : 'Who can confirm the answer?';
+  const advice = s3 ? (noLog
+    ? 'Your IT team can use the free review to check what AWS records are available. It cannot recreate missing history.'
+    : 'Ask IT to run the read-only review and look for this Amazon S3 transfer by job and date.') :
+    {provider:'Ask the service provider for evidence tied to the transfer. A review of your own AWS account can’t see inside their systems.',
+     internal:'Start with whoever runs the receiving system. Ask them to check the application and the connection it used.',
+     unknown:'Start with whoever runs this job. Confirm the destination and who controls the transfer records before choosing a tool.'}[place];
+  const benefit = !s3 ? 'If you also manage an AWS account, the pilot can help you compare provider answers with the records you have there.' :
+    noLog ? 'The pilot can organize application details and missing evidence into a follow-up plan. It cannot recover missing records.' :
+    record && protection === 'added' ? 'Use the pilot to list related applications and encryption details, then prioritize other services for review.' :
+    'Compare your provider’s answers with sampled AWS records and get a follow-up plan for IT.';
+  return {title,reason,impact,question,next,advice,benefit,s3};
+}
+function showResult() {
+  const g = guidance();
+  for (const key of ['reason','impact','question','advice','benefit']) byId(key).textContent = g[key];
+  byId('headline').textContent = g.title;
+  byId('next-title').textContent = g.next;
+  byId('aws').hidden = !g.s3;
+  byId('copy-status').textContent = 'Review this question before sharing. Nothing is sent automatically.';
+  byId('review').open = false;
+  byId('summary').replaceChildren();
+  steps.forEach(([name,,,choices],i) => {
+    const row = document.createElement('div');
+    const dt = document.createElement('dt');
+    const dd = document.createElement('dd');
+    dt.textContent = name;
+    dd.textContent = choices[answers[i]];
+    row.append(dt,dd);
+    byId('summary').append(row);
+  });
+  byId('quiz').hidden = true;
+  byId('result').hidden = false;
+  byId('headline').focus();
+}
+byId('next').onclick = () => {
+  if (!answers[position]) return;
+  if (position === steps.length - 1) showResult();
+  else { position++; showStep(true); }
+};
+byId('back').onclick = () => { if (position > 0) { position--; showStep(true); } };
+byId('edit').onclick = () => { position = 0; showStep(true); };
+byId('reset').onclick = () => {
+  answers.length = 0;
+  position = 0;
+  byId('summary').replaceChildren();
+  for (const key of ['headline','reason','impact','question','advice','benefit','copy-status','next-title']) byId(key).textContent = '';
+  showStep(true);
+};
+byId('copy').onclick = async () => {
+  const text = byId('question');
+  try {
+    await navigator.clipboard.writeText(text.textContent);
+    byId('copy-status').textContent = 'Question copied. Nothing was sent.';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(text);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    byId('copy-status').textContent = 'Question selected. Use Copy, Ctrl+C or Command+C.';
+  }
+};
+byId('print').onclick = () => window.print();
+showStep(false);
+</script>
+</body>
+</html>

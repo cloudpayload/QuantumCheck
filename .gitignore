@@ -18,3 +18,10 @@ logs/
 objects/
 work/
 local/
+
+# Generated Community artifacts and private account information
+QuantumCheck.pyz
+QuantumCheck-Community-*.zip
+QuantumCheck-Community-*.html
+my-apps.csv
+*.private.csv

@@ -1,6 +1,6 @@
 # Can the same log support two different coverage decisions?
 
-**SAMPLE. Generated from fictional data.** QuantumCheck 0.4.2. The examples below use the bundled fixtures. No AWS account or independent field data was used.
+**SAMPLE. Generated from fictional data.** QuantumCheck 1.0.1. The examples below use the bundled fixtures. No AWS account or independent field data was used.
 
 ## Result
 

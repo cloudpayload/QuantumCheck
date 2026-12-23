@@ -1,4 +1,4 @@
-"""Command line entry point. Every command runs locally and offline."""
+"""QuantumCheck Community. Run aws for a read-only review or aws --demo for an offline example."""
 import argparse
 import csv
 import json
@@ -62,6 +62,8 @@ def parser():
     p = argparse.ArgumentParser(prog="quantumcheck", description=__doc__)
     p.add_argument("--version", action="version", version=__version__)
     sub = p.add_subparsers(dest="command", required=True)
+    from .community_cli import add_commands
+    add_commands(sub)
     level = dict(type=int, choices=sorted(LEVELS), required=True,
                  help="1 observed encryption, 2 corroborated coverage, 3 request-level "
                       "verification. There is no default.")
@@ -116,6 +118,9 @@ def parser():
 
 def main(argv=None):
     args = parser().parse_args(argv)
+    if args.command in ("aws", "owner", "schedule"):
+        from .community_cli import execute
+        return execute(args)
     try:
         if args.command == "cases":
             write_cases(sys.stdout)

@@ -1,17 +1,16 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 type: software
-title: "QuantumCheck"
+title: "QuantumCheck Community"
 abstract: >-
-  QuantumCheck helps small and midsize businesses review evidence of hybrid
-  post-quantum TLS for scheduled Amazon S3 uploads. Security researchers can
+  QuantumCheck Community helps small and midsize businesses check sampled AWS transfers, identify likely applications and review scheduled Amazon S3 uploads. Security researchers can
   reproduce 28 synthetic cases using schedules, CloudTrail records, S3 object
   metadata and optional client receipts.
 authors:
   - family-names: Srivastava
     given-names: Saurabh
     orcid: "https://orcid.org/0009-0005-9397-3788"
-version: 0.4.2
+version: 1.0.1
 repository-code: "https://github.com/cloudpayload/QuantumCheck"
 license: Apache-2.0
 keywords:

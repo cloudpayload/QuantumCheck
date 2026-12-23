@@ -2,3 +2,7 @@ QuantumCheck
 Copyright 2026 Saurabh Srivastava
 
 Licensed under the Apache License, Version 2.0. See the LICENSE file.
+
+Community Edition 1.0.1. Adapted read-only AWS collection and login modules
+from the maintainer's QuantumCheck AWS pilot. The business review, detailed
+inventory and provider workflow are distributed separately.
