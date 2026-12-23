@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>QuantumCheck | Post-quantum readiness for AWS</title>
-<meta name="description" content="See how Amazon S3 transfers were protected, find applications that need a closer look and give your IT provider the next step. Free AWS pilot for small businesses.">
+<title>QuantumCheck 1.4.2 | Post-quantum readiness for small businesses</title>
+<meta name="description" content="Compare what your provider told you with AWS transfer records. Get a short action plan, one message for IT and a detailed inventory in the free QuantumCheck 1.4.2 pilot.">
 <meta name="theme-color" content="#082f36">
 <link rel="canonical" href="https://cloudpayload.github.io/QuantumCheck/">
 <meta property="og:title" content="QuantumCheck | How was your last backup protected?">
-<meta property="og:description" content="Explore a payroll backup, a photo archive and a missing record. See what to check next, with no AWS sign-in.">
+<meta property="og:description" content="See where payroll records disagree with a provider’s answer. Open a fictional QuantumCheck 1.4.2 business report without signing in.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="QuantumCheck">
 <meta property="og:image" content="https://cloudpayload.github.io/QuantumCheck/quantumcheck-aws.png">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="QuantumCheck. Your backup ran. How was it protected? Post-quantum readiness for AWS.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="QuantumCheck | How was your last backup protected?">
-<meta name="twitter:description" content="Check post-quantum protection for AWS transfers. See what your IT provider can verify and what to investigate next.">
+<meta name="twitter:description" content="See a QuantumCheck 1.4.2 business review and the questions it prepares for your IT provider.">
 <meta name="twitter:image" content="https://cloudpayload.github.io/QuantumCheck/quantumcheck-aws.png">
 <meta name="twitter:image:alt" content="QuantumCheck. Your backup ran. How was it protected?">
 <meta property="og:url" content="https://cloudpayload.github.io/QuantumCheck/">
@@ -199,6 +199,10 @@ footer .top{font-size:15px;flex-wrap:wrap;padding-block:25px}
 .why a{font-weight:bold;text-decoration:underline;text-underline-offset:3px;color:var(--green)}
 @media(max-width:730px){.why{font-size:16px;margin-bottom:23px}}
 
+.hero{border-bottom:1px solid var(--rule)}
+.review-link{display:inline-flex;align-items:center;gap:7px;color:#abf0d4;font-size:15px;line-height:1.4;font-weight:700;margin-top:18px}
+.review-link svg{width:17px;height:17px;flex:none}
+.review-link:hover{text-decoration:underline;text-underline-offset:3px}
 </style>
 <script>if (['#review','#answer','#about','#compare','#case','#story','#live-heading'].includes(location.hash)) location.replace('sample.html'+location.hash);</script>
 </head>
@@ -223,14 +227,14 @@ footer .top{font-size:15px;flex-wrap:wrap;padding-block:25px}
 <main id="content">
 <section class="wrap hero">
  <div class="intro">
-  <div class="eyebrow"><span class="line"></span>AWS pilot 1.3 &nbsp; / &nbsp; Post-quantum readiness</div>
+  <div class="eyebrow"><span class="line"></span>Pilot 1.4.2 &nbsp; / &nbsp; Post-quantum readiness for AWS</div>
   <h1>Your backup ran.<br><em>How was it <br>protected?</em></h1>
-  <p>QuantumCheck helps small businesses and their IT providers check which Amazon S3 transfers used post-quantum protection, find the likely application and decide what to do next.</p>
-  <div class="buttons"><a class="primary" href="https://quantumcheck-pilot.ss2usa.chatgpt.site/">Join the QuantumCheck Pilot <svg><use href="#out"/></svg></a><a class="link" href="report.html">See a sample report <svg><use href="#right"/></svg></a></div>
-  <div class="sub">Free pilot · Email verification for download · Reports stay local</div>
+  <p>QuantumCheck compares your IT provider’s answers with AWS records. See which backups need attention, why they matter and what to ask next. Copy one message for IT.</p>
+  <div class="buttons"><a class="primary" href="https://quantumcheck.regulateaiml.com">Join the QuantumCheck Pilot <svg><use href="#out"/></svg></a><a class="link" href="report.html">See a sample report <svg><use href="#right"/></svg></a></div>
+  <div class="sub">Free pilot · Email code to download · Reports stay on your computer</div>
  </div>
  <section class="demo" id="demo" aria-label="Interactive sample AWS review">
- <div class="demohead"><span class="micro"><span class="flash"></span>Fictional AWS report</span><span class="fraction" aria-hidden="true">01 / 03</span></div>
+ <div class="demohead"><span class="micro"><span class="flash"></span>Fictional business review</span><span class="fraction" aria-hidden="true">01 / 03</span></div>
  <div class="tabs" role="group" aria-label="Choose a job">
  <button aria-pressed="true" type="button" data-i="0">Payroll backup</button><button aria-pressed="false" type="button" data-i="1">Photo archive</button><button aria-pressed="false" type="button" data-i="2">Invoice export</button>
  </div>
@@ -282,12 +286,23 @@ footer .top{font-size:15px;flex-wrap:wrap;padding-block:25px}
  </svg>
  </div>
  <div class="verdict" aria-live="polite" aria-atomic="true">
-  <h2 id="headline">One request needs a closer look</h2>
-  <p id="finding">Both payroll requests were encrypted. Only one used hybrid post-quantum protection.</p>
-  <p class="action"><b>Next step</b> <span id="todo">Ask the backup provider what changed between runs. Test the same job again after any fix.</span></p>
+  <h2 id="headline">Why check payroll first?</h2>
+  <p id="finding">Payroll files can stay sensitive for years. Both requests were encrypted, but only one used the added protection against future quantum computers.</p>
+  <p class="action"><b>Next step</b> <span id="todo">Your provider says it’s enabled. Ask which job they checked and when. Test that job again with dummy data.</span></p>
  </div>
- <noscript><p><a href="report.html">Open the report to see the other jobs.</a></p></noscript>
+ <a class="review-link" href="report.html">Read the summary and message for IT <svg aria-hidden="true"><use href="#right"/></svg></a>
  </section>
+</section>
+<section id="coverage" class="wrap coverage">
+ <div class="rowtitle"><div><span class="eyebrow">Business review &nbsp; / &nbsp; 1.4.2</span><h2>What should you check first?</h2></div><a href="report.html" class="link">Read the sample business review <svg><use href="#right"/></svg></a></div>
+ <p class="why">A payroll file may need to stay private for decades. Someone could save a copy of an encrypted transfer today and try to read it with a future quantum computer. <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.PQ-TLS.html">Hybrid key exchange</a> adds a post-quantum method when the connection starts.</p>
+ <div class="checks">
+ <div><span>01</span><h3>Start with sensitive files</h3><p>Tell QuantumCheck which services handle payroll, invoices or customer records and how long the data must stay private. The first page highlights what needs attention and what’s still unknown.</p></div>
+ <div><span>02</span><h3>Check your provider’s answer</h3><p>Link a service to an application. Compare the answer you entered with sampled Amazon S3 uploads and downloads. See where the records agree, conflict or leave a question open.</p></div>
+ <div><span>03</span><h3>Send one request to IT</h3><p>Copy the questions into a single message. Review it before sending. Your provider can open the details to find the likely application, check connection settings and plan a test.</p></div>
+ <div><span>04</span><h3>Keep an inventory</h3><p>The application and cryptographic inventory connects workloads to observed transfers, certificates and keys where evidence allows. Export it as a CSV for follow-up.</p></div>
+ </div>
+ <div class="scope"><b>What this review covers</b><p>One authorized AWS account, selected services and up to 120 eligible CloudTrail log files over seven days by default. A setting can allow protection that a particular transfer didn’t use. This sample can’t verify every transfer or detect a break-in.</p></div>
 </section>
 <section class="evidence" id="evidence">
  <div class="wrap pair">
@@ -311,37 +326,26 @@ footer .top{font-size:15px;flex-wrap:wrap;padding-block:25px}
   </div>
  </div>
 </section>
-<section id="coverage" class="wrap coverage">
- <div class="rowtitle"><div><span class="eyebrow">AWS pilot &nbsp; / &nbsp; 1.3.0</span><h2>What can you verify?</h2></div><a href="report.html" class="link">Open the full sample report <svg><use href="#right"/></svg></a></div>
- <p class="why">Payroll records may need to stay private for decades. Someone could save an encrypted transfer today and try to read it with a future quantum computer. <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.PQ-TLS.html">Hybrid key exchange</a> combines traditional and post-quantum methods when the connection starts.</p>
- <div class="checks">
- <div><span>01</span><h3>File transfers</h3><p>Check sampled S3 uploads and downloads. See where records show hybrid or traditional protection and where the evidence runs out.</p></div>
- <div><span>02</span><h3>Applications</h3><p>Trace a transfer to a likely Lambda function, EC2 server or job you’ve named. Shared identities can leave the sender unknown.</p></div>
- <div><span>03</span><h3>Connection settings</h3><p>Review supported settings on load balancers, CloudFront and selected API Gateway endpoints. A setting shows what’s possible. A record shows what happened.</p></div>
- <div><span>04</span><h3>Inventory</h3><p>List RDS instances, ACM certificates and KMS keys for follow-up. The inventory alone can’t tell you which keys need replacing.</p></div>
- </div>
- <div class="scope"><b>Scope of a standard review</b><p>One authorized account, up to 120 eligible CloudTrail files over seven days and selected AWS services. You’ll get a private report and a masked copy. Review both before sharing. A sample can’t certify your entire business.</p></div>
-</section>
 <section id="start"><div class="wrap pair">
  <div><span class="eyebrow">For small businesses and IT providers</span><h2>Start with one backup.</h2>
-  <p>Pick a file that needs to stay private for years. Ask your provider to match the time and destination of the last transfer to a record in the report.</p>
-  <div class="buttons"><a class="primary" href="https://quantumcheck-pilot.ss2usa.chatgpt.site/">Join the QuantumCheck Pilot <svg><use href="#out"/></svg></a><a class="link" href="https://github.com/cloudpayload/QuantumCheck/blob/main/docs/AWS-PILOT.md">Pilot guide <svg><use href="#right"/></svg></a></div>
-  <p class="sub">Verify your email to get the pilot. Codes may be sent manually. No AWS credentials or logs are needed on the signup page.</p>
+  <p>Choose a recent backup and note when it ran and where it went. Use the report to check that you and your provider are talking about the same job.</p>
+  <div class="buttons"><a class="primary" href="https://quantumcheck.regulateaiml.com">Join the QuantumCheck Pilot <svg><use href="#out"/></svg></a><a class="link" href="https://github.com/cloudpayload/QuantumCheck/blob/main/docs/AWS-PILOT.md">Pilot guide <svg><use href="#right"/></svg></a></div>
+  <p class="sub">Enter the code emailed to you in the same browser to download the pilot. Your AWS credentials and logs stay off the signup page.</p>
  </div>
  <div class="run">
   <h3>After downloading QuantumCheck.pyz</h3>
   <p>Use Python 3.11 or later in your download folder.</p>
   <span class="cmd-label">Try the offline example</span>
-  <div class="command"><code>python3 QuantumCheck.pyz aws --demo</code><button type="button" aria-label="Copy demo command"><svg><use href="#cp"/></svg></button></div>
-  <span class="cmd-label">Review an authorized AWS account</span>
-  <div class="command"><code>python3 QuantumCheck.pyz aws</code><button type="button" aria-label="Copy AWS command"><svg><use href="#cp"/></svg></button></div>
-  <p class="small" id="copymsg" role="status">Sign in to AWS locally first. The standard review is read-only. AWS request and retrieval charges may apply.</p>
+  <div class="command"><code>python3 QuantumCheck.pyz business --demo</code><button type="button" aria-label="Copy demo command"><svg><use href="#cp"/></svg></button></div>
+  <span class="cmd-label">Run the business review with AWS</span>
+  <div class="command"><code>python3 QuantumCheck.pyz business</code><button type="button" aria-label="Copy business review command"><svg><use href="#cp"/></svg></button></div>
+  <p class="small" id="copymsg" role="status">For the live review, sign in locally to an authorized AWS account. Access is read-only. AWS request and retrieval charges may apply.</p>
  </div>
 </div></section>
 <section class="wrap community">
  <span class="eyebrow">Open-source project &nbsp; / &nbsp; Apache 2.0</span>
  <h2>Check the evidence yourself.</h2>
- <p>The public source, version 0.4.2, compares scheduled S3 uploads with log records and object details. The AWS pilot above is a separate download.</p>
+ <p>The public source, version 0.4.2, compares scheduled S3 uploads with log records and object details. The 1.4.2 business review is a separate pilot download.</p>
  <div class="buttons"><a href="https://github.com/cloudpayload/QuantumCheck" class="link">View source on GitHub <svg><use href="#out"/></svg></a><a href="https://github.com/cloudpayload/QuantumCheck/blob/main/docs/RESEARCH.md" class="link">Reproduce the tests <svg><use href="#right"/></svg></a><a href="https://github.com/cloudpayload/QuantumCheck/issues/new?template=pilot-feedback.md" class="link">Share pilot feedback <svg><use href="#out"/></svg></a></div>
 </section>
 </main>
@@ -349,9 +353,9 @@ footer .top{font-size:15px;flex-wrap:wrap;padding-block:25px}
 <script>
 const demo = document.querySelector('.demo');
 const jobs = [
-  ['One request needs a closer look','Both payroll requests were encrypted. Only one used hybrid post-quantum protection.','Ask the backup provider what changed between runs. Test the same job again after any fix.'],
-  ['Hybrid protection observed','The one photo archive request in this sample used hybrid post-quantum protection.','Confirm this was the transfer you meant to check. This sample gives no reason to upgrade the app.'],
-  ['We need a matching record','The invoice export appears in the application list. No request in the sample could be tied to it with confidence.','Ask for the last run time and destination. Check whether the logs include that upload.']
+  ['Why check payroll first?','Payroll files can stay sensitive for years. Both requests were encrypted, but only one used the added protection against future quantum computers.','Your provider says it’s enabled. Ask which job they checked and when. Test that job again with dummy data.'],
+  ['Extra protection seen','The one photo archive request we found used post-quantum protection.','Confirm this was the transfer you meant to check. This sample gives no reason to upgrade the app.'],
+  ['The invoice export is still unverified','We found the application but couldn’t match it to a transfer. That alone doesn’t tell us whether the export ran.','Ask for the last run time and destination. Check whether the logs include that upload.']
 ];
 document.querySelectorAll('[data-i]').forEach(btn => btn.addEventListener('click', () => {
   const i = btn.dataset.i;

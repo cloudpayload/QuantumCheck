@@ -1,73 +1,103 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>QuantumCheck | Fictional AWS pilot report</title><style>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IEcLaawqvumEgbdabE8dT5Gn39L0OF50K5RHaEWlQ/Y='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>QuantumCheck 1.4.2 | Sample business review</title>
+<meta name="description" content="A fictional payroll example shows how a small business can decide what to check first and copy one message for IT.">
+<style>
 *{box-sizing:border-box}
-:root{--ink:#122f34;--muted:#455e62;--rule:#d3dfdc;--green:#006757;--paper:#fff}
-body{margin:0;color:var(--ink);background:#f4f7f5;font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
-main,header>div{max-width:1080px;width:92%;margin:auto}
-header{background:var(--paper);border-bottom:1px solid var(--rule)}
-header>div,.row,.brand,.right,.tagline,.pills{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-header>div,.row{justify-content:space-between}header>div{padding:16px 0}
-.brand{font-size:22px;font-weight:750;letter-spacing:-.7px;gap:7px}.right{color:var(--muted);font-size:14px}
-.badge,.pill,.tag{font:700 12px/1.45 Arial,sans-serif;letter-spacing:.6px}
-.badge,.pill{display:inline-flex;align-items:center;padding:5px 11px;border-radius:16px;background:#e6f2ee;color:#05614e}
-.tag{letter-spacing:1.4px;text-transform:uppercase;color:var(--green)}.demo{background:#fceac7;color:#623805;text-align:center;padding:6px;font-weight:650;font-size:14px}
-small,footer,.meta,.where{color:var(--muted);font-size:14px}.where{font-size:13px}
-h1,h2,h3,p{margin:0;overflow-wrap:anywhere}
-h1{font:normal clamp(32px,4.1vw,50px)/1.1 Georgia,serif;letter-spacing:-1.4px;margin:12px 0}
-h2{font-size:23px;letter-spacing:-.5px}h3{font-size:17px;line-height:1.35}
-.intro{margin:32px 0 21px}.intro p{max-width:87ch;font-size:17px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);background:white;border:1px solid var(--rule);border-radius:14px}
-.stat{padding:17px 22px;font-size:14px;font-weight:600;line-height:1.3}
-.stat+.stat{border-left:1px solid var(--rule)}.stat strong{display:block;font:700 33px/1.15 Arial,sans-serif;letter-spacing:-1px;margin-bottom:4px}
-.stat.gap strong{color:#a33317}.stat.unknown strong{color:#875507}.stat.observed strong{color:var(--green)}
-.bar{height:5px;display:flex;border-radius:4px;background:#e1e8e6;overflow:hidden;margin-top:10px}
-.bar span{background:#406a80}.gap .bar span{background:#c54c2b}.unknown .bar span{background:#d19728}.observed .bar span{background:#008675}
-.meta{margin-top:10px}.meta b{font-weight:650}
-section{margin-top:29px}.head{margin-bottom:12px}.box,article{border:1px solid var(--rule);background:#fff;border-radius:14px}
-.task{display:grid;grid-template-columns:27px minmax(0,1fr) minmax(140px,21%);align-items:start;gap:10px;padding:17px 21px;break-inside:avoid}
-.task+.task{border-top:1px solid var(--rule)}.task input{margin:2px 0 0;width:18px;height:18px;accent-color:#006757;cursor:pointer}
-.task strong{font-size:17px}.task input:checked+span strong{text-decoration:line-through;color:var(--muted)}
-.task .action{display:block;margin-top:3px;font-size:15px}.owner,.refs{display:block;font-size:13px;overflow-wrap:anywhere}.owner{font-weight:650;color:#34595b;text-align:right;padding-top:3px}
-.refs{margin-top:7px;color:var(--muted);line-height:1.65}
-a{color:var(--green);font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}
-article{padding:17px 20px;border-left:4px solid #537d91;margin-bottom:12px;break-inside:avoid}
-article.gap{border-left-color:#c54c2b}article.unknown{border-left-color:#d19728}article.observed{border-left-color:#008675}
-.pills{gap:7px}.pill{letter-spacing:0;padding:4px 10px;background:#e5eff5;color:#36576d}
-.gap .pill{background:#fceae4;color:#8c3517}.unknown .pill,.pill.legacy{background:#fcf1d6;color:#774800}.observed .pill{background:#e6f2ee;color:#05614e}
-.resource{display:flex;gap:9px;align-items:baseline;flex-wrap:wrap;scroll-margin:140px;font-size:14px;overflow-wrap:anywhere}
-.resource+.resource{margin-top:6px}.resource:target{background:#fff1c6}.ref{font:650 13px/1.6 ui-monospace,monospace;color:var(--green)}
-.names{margin-top:10px;padding-top:10px;border-top:1px solid #edf0ed}
-.detail{display:grid;grid-template-columns:1.28fr 1fr;gap:21px;margin-top:12px;font-size:15px}
-.next{background:#f0f6f3;padding:10px 13px;border-radius:9px}.next strong{display:block;color:var(--green);font-size:13px;margin-bottom:2px}
-.note{padding:14px 20px;break-inside:avoid;font-size:15px}.note+.note{border-top:1px solid var(--rule)}
-.scope{background:#113b3d;color:#fff;border-radius:14px;padding:20px 23px;break-inside:avoid}
-.scope p{color:#e4f2ed;font-size:14px;margin-top:7px}.scope h2{font-size:18px}.scope summary{cursor:pointer;color:#e4f2ed;font-size:14px;margin-top:10px}
-footer{padding:16px 0 30px}
-@media(max-width:710px){.stats{grid-template-columns:1fr 1fr}.stat{padding:12px}.stat:nth-child(3){border-left:none}.stat:nth-child(n+3){border-top:1px solid var(--rule)}
-.detail{grid-template-columns:1fr;gap:8px}.intro{margin:20px 0 16px}.intro p{font-size:16px}.task{grid-template-columns:23px minmax(0,1fr);padding:13px;gap:6px}
-.owner{grid-column:2;text-align:left;padding-top:0}.task strong,h3{font-size:16px}.right{font-size:13px;gap:7px}
-article,.scope{padding:14px}.row{gap:6px}.head{gap:0}h2{font-size:21px}.meta{font-size:13px}section{margin-top:22px}.badge{font-size:11px}}
-@media print{
- @page{margin:13mm}body,.scope,article,.stat,.box,.stats{background:#fff;color:#102f30;font-size:10pt}
- .scope p,.scope summary,.task .action,.detail,.note,.resource,.intro p,.task strong,h3{color:#102f30;font-size:10pt}
- .scope{border:1px solid var(--rule)}main,header>div{width:100%}
- .intro,section{margin:12px 0}h1{font-size:23pt}h2{font-size:14pt;break-after:avoid}.head{break-after:avoid}
- .stats{grid-template-columns:repeat(4,1fr)}.stat strong{font-size:18pt}.task{grid-template-columns:22px minmax(0,1fr) 22%}
- .task,.stat,article,.scope{padding:9px}.owner{grid-column:auto;text-align:right}
- .detail{grid-template-columns:1.28fr 1fr;gap:12px;margin-top:6px}.next{padding:0}
- .right,.meta,small,footer,.where,.owner,.refs{font-size:9pt}.bar{display:none}.resource{break-inside:avoid}
-}
+:root{--ink:#0c343b;--green:#006853;--rule:#cfdfd9;--muted:#475f64}
+body{margin:0;color:var(--ink);background:#f5f8f6;font:16px/1.52 system-ui,sans-serif}
+header{border-bottom:1px solid var(--rule);background:#fff}
+nav,main{width:min(92%,850px);margin:auto}
+nav,.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+nav{padding:17px 0}
+a,summary{color:var(--green);font-weight:700;text-underline-offset:4px}
+nav a{text-decoration:none}
+.logo{font-size:23px;letter-spacing:-.9px;color:var(--ink)}
+.logo span{color:var(--green)}
+.action,button{font:700 15px/1.4 system-ui,sans-serif;border-radius:8px;border:0;padding:11px 16px;cursor:pointer}
+.action{background:var(--green);color:white}
+nav a:hover,summary:hover{text-decoration:underline}
+button:hover,.action:hover{filter:brightness(1.09)}
+:focus-visible{outline:3px solid #cf812f;outline-offset:4px}
+main{padding:clamp(24px,4vw,46px) 0}
+.tag{color:var(--green);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:750}
+h1{font:normal clamp(35px,5vw,52px)/1.12 Georgia,serif;letter-spacing:-1.5px;margin:10px 0 12px}
+h2{font-size:20px;letter-spacing:-.5px;margin:0}
+p{margin:0 0 14px}
+.lead{max-width:74ch;font-size:18px}
+dl{background:white;border:1px solid var(--rule);border-radius:16px;margin:24px 0}
+dl div{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:17px 22px;align-items:baseline}
+dl div+div{border-top:1px solid var(--rule)}
+dt{font-weight:750;color:#8d450d}
+dt.ok{color:var(--green)}
+dt.unknown{color:#395874}
+dd{margin:0}
+.handoff{padding:22px;background:#0a343b;color:white;border-radius:16px}
+.handoff p{color:#e5f5f0;white-space:pre-wrap;margin:14px 0;user-select:text}
+button{background:#ffd18a;color:#183133}
+small{color:#b8ddd3}
+details{padding:21px 0;margin:2px 0 20px;border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font-size:17px}
+details h2{margin:20px 0 5px}
+footer{color:var(--muted);font-size:14px}
+@media(max-width:620px){dl div{grid-template-columns:1fr;gap:3px;padding:14px 16px}.handoff{padding:17px}.lead{font-size:16px}nav .action{padding:10px 12px;font-size:14px}.logo{font-size:21px}}
+@media print{nav .action,button,small{display:none}main{padding:10px 0}.handoff,.handoff p{color:var(--ink);background:white}.handoff{border:1px solid var(--rule)}}
+</style>
+</head>
+<body>
+<header><nav aria-label="QuantumCheck"><a class="logo" href="./">Quantum<span>Check</span></a><a class="action" href="https://quantumcheck.regulateaiml.com">Join the QuantumCheck Pilot</a></nav></header>
+<main>
+<div class="tag">1.4.2 · Fictional example · Short business review</div>
+<h1>Check the payroll backup first.</h1>
+<p class="lead">Your provider says post-quantum protection is on. Both payroll requests were encrypted, but only one used that extra protection. Payroll records can stay sensitive for years.</p>
+<dl>
+<div><dt>Mixed results</dt><dd><strong>Payroll backup.</strong> Ask which job the provider checked and when. These two requests can’t tell us what the next backup will use.</dd></div>
+<div><dt class="unknown">Couldn’t verify</dt><dd><strong>Invoice export.</strong> We couldn’t match a transfer to this job. Confirm the last run time and destination before considering an upgrade.</dd></div>
+<div><dt class="ok">Protection seen</dt><dd><strong>Photo archive.</strong> The one request we found used the extra protection. Confirm it belongs to the archive you wanted to check.</dd></div>
+</dl>
+<section class="handoff" aria-labelledby="it">
+<div class="row"><h2 id="it">One message for your IT provider</h2><button type="button" id="copy-message" hidden>Copy message</button></div>
+<p id="provider-note">Hi, could you check why only one of the two payroll requests used post-quantum protection? Please confirm which backup you checked and test it again with dummy data.
 
-.appsummary{font-size:16px;margin:0 0 12px}.app h3{font-size:21px;letter-spacing:-.3px}
-.app .row{align-items:flex-start}.app .meta{margin:5px 0 0}.app .why{margin:12px 0 9px;font-size:15px}
-.app .route{border-top:1px solid #deebe6;padding:10px 0 8px;font-size:14px;overflow-wrap:anywhere}
-.route strong{color:#8c3517}.route .next{margin-top:8px;font-size:15px}.route small{display:block;margin-top:2px}
-.app .check{font-size:14px;margin-top:6px;line-height:1.5}.app .check b{color:var(--green)}
-.applist{padding:12px 16px;margin:10px 0;overflow-wrap:anywhere}
-.applist summary{cursor:pointer;color:var(--green);font-weight:650}.applist[open] summary{margin-bottom:10px}
-.applist article:last-child{margin-bottom:0}.applist li{font-size:14px;padding:3px 0}
-.app .meta,.appsummary,.applist{overflow-wrap:anywhere}.app .why b{color:var(--ink)}
-.app details summary{font-size:14px;color:var(--green);cursor:pointer;margin:4px 0}
-@media(max-width:710px){.app h3{font-size:19px}.applist{padding:12px}.app .route .next{font-size:14px}}
-@media print{.app h3{font-size:13pt}.app .route,.app .check,.app .why,.route .next,.appsummary{font-size:10pt}
-details::details-content{content-visibility:visible!important;display:block!important}details.applist{break-inside:auto}}
-</style></head><body><div class="demo">Fictional example. No AWS account was contacted. &nbsp; <a href="./">QuantumCheck home</a> &nbsp; · &nbsp; <a href="https://quantumcheck-pilot.ss2usa.chatgpt.site/">Join the pilot</a></div><header><div><div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><path d="M30 26a15 15 0 1 0-6 5l7 3 3-4Z" fill="#006858"/><path d="m10 17 5 5L26 11" stroke="#fff" stroke-width="3.5" fill="none"/><circle cx="30" cy="5" r="4" fill="#efa34f"/></svg>QuantumCheck</div><div class="right"><span>22 Dec 2026 · 21:11 UTC</span><span class="badge">Sample report</span></div></div></header><main><div class="intro"><div class="tag">AWS post-quantum review</div><h1>2 protection gaps need attention</h1><p>1 S3 transfer request used only traditional protection. 1 load balancer setting cannot offer post-quantum protection. Start with data that must stay private for years. Current logging is off or incomplete for 1 bucket. 1 setting allows older TLS versions.</p></div><p class="tag" style="margin:0 0 7px">AWS resources</p><div class="stats"><div class="stat gap"><strong>2</strong>Confirmed gaps<div class="bar"><span style="width:28.6%"></span></div></div><div class="stat unknown"><strong>1</strong>Needs verification<div class="bar"><span style="width:14.3%"></span></div></div><div class="stat capable"><strong>3</strong>Supported in settings<div class="bar"><span style="width:42.9%"></span></div></div><div class="stat observed"><strong>1</strong>Seen in records<div class="bar"><span style="width:14.3%"></span></div></div></div><p class="meta"><b>AWS account · Fictional</b> &nbsp; / &nbsp; 3 S3 buckets · 1 ALB listener · 1 NLB listener · 1 CloudFront distribution · 1 API Gateway setting · 1 region</p><section class="apps"><div class="row head"><h2>Which applications need attention?</h2><small>Lambda and EC2 inventory · 3 workloads</small></div><p class="appsummary">Review an upgrade or settings change for 1 application. 1 item still needs a matching transfer.</p><article class="app gap"><div class="row"><h3>payroll-backup</h3><span class="pill">Review upgrade or settings</span></div><p class="meta">APP-01 · Lambda · us-east-1 · python3.12 · 1 attached layer · Application owner · Likely source</p><p class="why">1 of 2 sampled requests used only traditional protection. Someone who saved this traffic today may be able to read it with a future quantum computer. Other requests used hybrid protection. Check whether the job or software changed.</p><p class="check"><b>Next step</b> &nbsp;Ask the owner to check the job that ran at the time shown. Confirm its software and connection settings before upgrading.</p><div class="route"><strong>Traditional only · Boto3 1.39.2 · 1 upload request</strong> · <a href="#S3-01">example-payroll</a> · Latest 2026-12-22 20:41:34 UTC<p class="next"><strong>What to test</strong>Check the Python installation running this job. Have IT verify that it uses OpenSSL 3.5 or later and allows hybrid TLS. Updating Boto3 alone may not help. <a href="https://docs.aws.amazon.com/sdkref/latest/guide/pqtls-details.html" target="_blank" rel="noreferrer noopener">AWS guide</a></p></div><details><summary>Other requests in this group</summary><div class="route">Hybrid · Boto3 1.42.0 · 1 upload request · <a href="#S3-01">example-payroll</a> · Latest 2026-12-22 20:56:34 UTC</div></details><p class="check"><b>How to verify</b> &nbsp;Repeat the same job with test data. After CloudTrail delivers the record, rerun QuantumCheck and match that request by time and bucket. Check for hybrid key exchange on the new request, including each part of a split upload.</p><p class="meta">The role and session name match this workload. Confirm the sending app with its owner.</p></article><details class="box applist"><summary>What if the software is already up to date?</summary><p>If the software is current, ask IT to check whether a proxy opens a separate connection to S3 or the job uses an S3 Multi-Region Access Point. Those access points do not support hybrid key exchange. A client update alone may leave this transfer unchanged. <a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.PQ-TLS.html" target="_blank" rel="noopener noreferrer">AWS guide to S3 connections</a></p></details><details class="box applist"><summary>Hybrid protection seen · 1 transfer group</summary><article class="app observed"><div class="row"><h3>Photo archive</h3><span class="pill">Hybrid protection seen</span></div><p class="meta">APP-02 · EC2 · us-east-1 · Linux/UNIX · Application owner · Likely source</p><p class="why">Every request in this group showed hybrid key exchange on the connection to S3.</p><p class="check"><b>Next step</b> &nbsp;No upgrade is indicated by this sample. Check that it includes your important transfers.</p><div class="route">Hybrid · AWS CLI 2.34.53 · 1 upload request · <a href="#S3-03">example-photos</a> · Latest 2026-12-22 21:11:34 UTC</div><p class="meta">The role and session name match this workload. Confirm the sending app with its owner.</p></article></details><details class="box applist" open><summary>No confident match · 1</summary><p>No request could be linked with confidence. If this workload moves important files, ask its owner for a recent transfer time and check that S3 data events cover it.</p><ul><li>invoice-export · INV-01 · Lambda · us-east-1 · nodejs22.x · Application owner</li></ul></details><p class="meta">One AWS role can serve several apps. Software names and versions are self-reported. The sample covers the connection to S3. It cannot list every business app or show what software is installed on a server.</p></section><section><div class="row head"><h2>What to do next</h2><small>Check off tasks locally while this report is open.</small></div><div class="box"><div class="task"><input type="checkbox" aria-label="Verify the fix on affected transfers"><span><strong>Verify the fix on affected transfers</strong><span class="action">Confirm the sending app. Test any change on the same job, then confirm hybrid key exchange on a new upload or download.</span><span class="refs"><a href="#S3-01">example-payroll</a></span></span><span class="owner">Backup or app provider</span></div><div class="task"><input type="checkbox" aria-label="Update the load balancer policy"><span><strong>Update the load balancer policy</strong><span class="action">Test an AWS post-quantum HTTPS policy with your clients. Verify a new connection in the load balancer logs before rolling it out.</span><span class="refs"><a href="#ALB-01">example-orders port 443</a></span></span><span class="owner">Cloud administrator</span></div><div class="task"><input type="checkbox" aria-label="Review older website encryption"><span><strong>Review older website encryption</strong><span class="action">Check which visitors still need TLS 1.0 or 1.1. Test a TLS 1.2 minimum with TLS 1.3 support. If the default certificate prevents a change, review custom certificate options first.</span><span class="refs"><a href="#CF-01">E123EXAMPLE</a></span></span><span class="owner">Website provider</span></div><div class="task"><input type="checkbox" aria-label="Arrange logging for file transfers"><span><strong>Arrange logging for file transfers</strong><span class="action">Ask IT to review costs before enabling S3 data events for the files that matter.</span><span class="refs"><a href="#S3-02">example-recipes</a></span></span><span class="owner">IT provider</span></div><div class="task"><input type="checkbox" aria-label="Verify network load balancer connections"><span><strong>Verify network load balancer connections</strong><span class="action">Ask IT to check tls_keyexchange for a recent connection in the Network Load Balancer access logs. Check the connection to your server separately.</span><span class="refs"><a href="#NLB-01">example-supplier port 443</a></span></span><span class="owner">Cloud administrator</span></div><div class="task"><input type="checkbox" aria-label="Verify API connections"><span><strong>Verify API connections</strong><span class="action">Have IT confirm the key exchange on a real client connection to this address. Check the connection from the gateway to the application separately.</span><span class="refs"><a href="#API-01">REST API 001 (sorted by API ID)</a></span></span><span class="owner">API provider</span></div></div></section><section><div class="row head"><h2>What we found</h2><small>Items with the same result are grouped together.</small></div><article class="gap"><div class="row"><h3>S3 storage · Traditional key exchange recorded</h3><div class="pills"><span class="pill">Confirmed gap</span></div></div><div class="names"><div class="resource" id="S3-01"><span class="ref">S3-01</span><b>example-payroll</b><span class="where">us-east-1</span></div></div><div class="detail"><p>1 upload request used only traditional protection. The sample included 2 upload requests. 1 of 2 showed post-quantum key exchange. Reported software · Boto3. Ask IT to confirm. Active CloudTrail rules include uploads, upload parts and downloads.</p><p class="next"><strong>Next step</strong>Confirm which app made the request. Review its software, settings and connection to S3, then check a new transfer in the logs.</p></div></article><article class="gap"><div class="row"><h3>Application Load Balancer · No post-quantum option</h3><div class="pills"><span class="pill">Confirmed gap</span></div></div><div class="names"><div class="resource" id="ALB-01"><span class="ref">ALB-01</span><b>example-orders port 443</b><span class="where">us-east-1</span></div></div><div class="detail"><p>The HTTPS policy ELBSecurityPolicy-TLS13-1-2-2021-06 does not offer post-quantum protection for connections to this load balancer.</p><p class="next"><strong>Next step</strong>Have IT test a compatible AWS post-quantum policy before switching. Then verify the key exchange in new connection logs.</p></div></article><article class="unknown"><div class="row"><h3>S3 storage · No active logging found</h3><div class="pills"><span class="pill">Needs verification</span></div></div><div class="names"><div class="resource" id="S3-02"><span class="ref">S3-02</span><b>example-recipes</b><span class="where">us-east-1</span></div></div><div class="detail"><p>No matching uploads or downloads appeared in the sample. No active CloudTrail rule includes these S3 uploads or downloads.</p><p class="next"><strong>Next step</strong>Ask IT to review costs before enabling S3 data events for the files that matter.</p></div></article><article class="capable"><div class="row"><h3>Network Load Balancer · Post-quantum support available</h3><div class="pills"><span class="pill">Supported in settings</span></div></div><div class="names"><div class="resource" id="NLB-01"><span class="ref">NLB-01</span><b>example-supplier port 443</b><span class="where">us-east-1</span></div></div><div class="detail"><p>The TLS policy ELBSecurityPolicy-TLS13-1-2-PQ-2025-09 offers hybrid protection to compatible clients. The settings cannot show which protection a visitor used.</p><p class="next"><strong>Next step</strong>Ask IT to check tls_keyexchange for a recent connection in the Network Load Balancer access logs. Check the connection to your server separately.</p></div></article><article class="capable"><div class="row"><h3>CloudFront · Modern support with older TLS allowed</h3><div class="pills"><span class="pill">Supported in settings</span><span class="pill legacy">Legacy TLS</span></div></div><div class="names"><div class="resource" id="CF-01"><span class="ref">CF-01</span><b>E123EXAMPLE</b><span class="where">global</span></div></div><div class="detail"><p>The TLSv1.1_2016 policy supports post-quantum connections for compatible TLS 1.3 visitors. Actual use and the link to your server are unverified. This policy also allows TLS versions older than 1.2. Check client compatibility before raising the minimum.</p><p class="next"><strong>Next step</strong>Ask IT to check which key exchange recent visitor connections used. Check the connection to your server separately.</p></div></article><article class="capable"><div class="row"><h3>API Gateway · Post-quantum support available</h3><div class="pills"><span class="pill">Supported in settings</span></div></div><div class="names"><div class="resource" id="API-01"><span class="ref">API-01</span><b>REST API 001 (sorted by API ID)</b><span class="where">us-east-1</span></div></div><div class="detail"><p>SecurityPolicy_TLS13_1_2_PQ_2025_09 offers hybrid key exchange for compatible clients. The policy alone cannot show how a customer connected.</p><p class="next"><strong>Next step</strong>Have IT confirm the key exchange on a real client connection to this address. Check the connection from the gateway to the application separately.</p></div></article><article class="observed"><div class="row"><h3>S3 storage · Hybrid protection observed</h3><div class="pills"><span class="pill">Seen in records</span></div></div><div class="names"><div class="resource" id="S3-03"><span class="ref">S3-03</span><b>example-photos</b><span class="where">us-east-1</span></div></div><div class="detail"><p>The sample included 1 upload request. 1 of 1 showed post-quantum key exchange. Active CloudTrail rules include uploads, upload parts and downloads.</p><p class="next"><strong>Next step</strong>Match these requests to your planned transfers. Check any missing records and repeat after software changes.</p></div></article></section><section><div class="row head"><h2>Inventory for follow-up</h2><small>Excluded from protection counts</small></div><p>1 RDS instance · 1 ACM certificate · 1 KMS key</p><p class="meta">These records help you find the right owner. They cannot establish how a connection was protected or whether a key needs replacing.</p><details class="box applist"><summary>RDS databases · 1 &nbsp; PostgreSQL instance listed. The inventory cannot show how apps connect to it.</summary><p class="next">Ask the app owner to verify encryption and server identity on a recent database connection. Check the driver and any proxy for hybrid key exchange support.</p><div class="names"><div class="resource" id="RDS-01"><span class="ref">RDS-01</span><b>example-billing</b><span class="where">us-east-1</span></div></div></details><details class="box applist"><summary>ACM certificates · 1 &nbsp; Certificate key type · RSA_2048. This does not show which key exchange visitors used.</summary><p class="next">Identify the service using this certificate. Check its connection policy and a recent client connection before deciding whether a change is needed.</p><div class="names"><div class="resource" id="ACM-01"><span class="ref">ACM-01</span><b>Certificate ending in 456789ac</b><span class="where">us-east-1</span></div></div></details><details class="box applist"><summary>KMS keys · 1 &nbsp; Only the key identifier was listed. Its purpose, algorithm and use remain unverified.</summary><p class="next">Ask the key owner which applications rely on it and whether they use it for signing or encryption. This listing alone gives no reason to replace a key.</p><div class="names"><div class="resource" id="KMS-01"><span class="ref">KMS-01</span><b>Key ending in 456789ab</b><span class="where">us-east-1</span></div></div></details></section><section class="scope"><h2>What this review covered</h2><p>For the past 7 days, QuantumCheck read 1 of 1 eligible log files listed. The sample covered 1 day of log deliveries and matched 3 S3 requests. Hybrid key exchange was recorded on 2, traditional on 1, and unclear on 0. Missing or delayed records can change the result.</p><p>Someone who captures encrypted traffic today may be able to read it with a future quantum computer. A gap does not show that a breach occurred. Settings show what a service allows. Only sampled S3 requests show which protection was used.</p><p>This report covers one AWS account. The transfer check uses sampled S3 records. Settings checks cover Application and Network Load Balancer listeners and the visitor side of CloudFront. It cannot certify the business, verify stored files, detect theft or rule out missing transfers. API Gateway checks cover REST default endpoints and custom domain settings. RDS instances, ACM certificates and KMS keys are inventory only.</p><p>Regions · us-east-1. CloudFront is global.</p></section><footer>QuantumCheck 1.3.0 · Keep this copy private. It can include resource names, owners and software versions.</footer></main></body></html>
+Could you also find the last invoice export and confirm that the photo archive record matches the right job? Please let me know what you verified and what still needs work. Thanks!</p>
+<small id="status" role="status">Review the message before sharing. Nothing is sent automatically.</small>
+</section>
+<details>
+<summary>Details for your IT provider</summary>
+<h2>What to verify</h2>
+<p>Match each job to its time and destination. Compare the software and connection settings behind the two payroll requests. After a change, check the new transfer records to confirm the result.</p>
+<h2 id="inventory">Application and cryptographic inventory</h2>
+<p>In the pilot report, use the application reference to find related encryption records. Review available certificates and keys separately. You can export the inventory as a CSV for follow-up.</p>
+<a href="https://github.com/cloudpayload/QuantumCheck/blob/main/docs/AWS-PILOT.md#export-the-inventory">See the inventory instructions</a>
+</details>
+<footer>
+<p>This shortened example uses invented data. No AWS account was accessed. A real review samples selected AWS records. It can’t verify every transfer or detect a break-in.</p>
+<a href="./">Back to QuantumCheck</a> &nbsp; · &nbsp; <a href="https://github.com/cloudpayload/QuantumCheck/blob/main/docs/AWS-PILOT.md">Try the offline demo</a>
+</footer>
+</main>
+<script>
+const button = document.getElementById('copy-message');
+const note = document.getElementById('provider-note');
+const statusText = document.getElementById('status');
+button.hidden = false;
+button.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(note.textContent);
+    statusText.textContent = 'Message copied. Nothing was sent.';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(note);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    statusText.textContent = 'Text selected. Choose Copy or use Ctrl+C or Command+C.';
+  }
+});
+</script>
+</body>
+</html>
