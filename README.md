@@ -1,10 +1,10 @@
-![QuantumCheck | Post-quantum readiness for AWS, for small businesses and their IT providers](docs/quantumcheck.svg)
+![QuantumCheck | PQC checks for AWS S3, for small businesses and security researchers](docs/quantumcheck.svg)
 
-# QuantumCheck Community 1.0.1
+# QuantumCheck Community 1.0.1 | PQC checks for AWS S3
 
 **Your payroll backup says “Complete.” How was it protected on the way to the cloud?**
 
-QuantumCheck checks Amazon S3 transfer records for added protection against future quantum computers. See which apps used it consistently, where protection varied and what to ask your IT provider first.
+QuantumCheck helps small and midsize businesses check **post-quantum cryptography (PQC)** use in AWS S3 transfers. It reads AWS CloudTrail records to show which sampled requests used hybrid post-quantum TLS, where protection varied, and where evidence is missing. See what to ask your IT provider first.
 
 ![Community 1.0.1 demo with fictional data. Only one of two payroll backup requests used post-quantum protection.](docs/QuantumCheck-Community-1.0.1.gif)
 
@@ -13,6 +13,12 @@ QuantumCheck checks Amazon S3 transfer records for added protection against futu
 **Free and open source · No email required · Runs on your computer**
 
 [Download the five-question owner check](https://github.com/cloudpayload/QuantumCheck/releases/download/v1.0.1/Owner-Check.html) · [Download a sample report](https://github.com/cloudpayload/QuantumCheck/releases/download/v1.0.1/Sample-Report.html) · [Release notes and checksums](https://github.com/cloudpayload/QuantumCheck/releases/tag/v1.0.1)
+
+## What does PQC mean here?
+
+**PQC stands for post-quantum cryptography:** cryptographic methods designed to resist attacks from future quantum computers. Hybrid PQC combines a traditional key exchange method with a post-quantum method when a TLS connection starts.
+
+QuantumCheck reviews AWS evidence of these connections to Amazon S3. Results cover the sampled connections and available evidence; they do not certify that an entire business is quantum-safe.
 
 ## Which application would you check first?
 
@@ -90,11 +96,11 @@ Community shows all its results without registration. If you need a plan for you
 
 [Preview the Pilot’s fictional business report](https://cloudpayload.github.io/QuantumCheck/report.html) · [Read the Pilot guide](docs/AWS-PILOT.md)
 
-## Why a 100% score can miss a record
+## Why a 100% PQC score can miss a record
 
 In a [maintainer-run AWS sandbox test](docs/VALIDATION_RECORD.md), two files generated 35 upload requests. The larger file had 32 parts. Removing one part record from a **copy** of the log left the percentage unchanged.
 
-| Evidence reviewed | Requests with added protection | Share | Parts accounted for |
+| Evidence reviewed | Requests with hybrid PQC | Share | Parts accounted for |
 | --- | ---: | ---: | ---: |
 | Original AWS records | 35/35 | 100% | 32/32 |
 | Copy with one record removed | 34/34 | 100% | 31/32 |
